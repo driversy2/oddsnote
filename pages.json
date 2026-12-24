@@ -1,0 +1,40 @@
+{
+  "site": {
+    "title": "Odds Note",
+    "subtitle": "종목·테마 흐름 분석 노트"
+  },
+  "pages": [
+    {
+      "id": "lgcns-bull",
+      "group": "종목 분석",
+      "title": "LG CNS 장대양봉 이후 흐름",
+      "desc": "거래대금 터진 +6.5% 장대양봉 다음날·20일 경로, 장대음봉 회복 여부",
+      "date": "2026-12-24",
+      "file": "pages/lgcns-bull.html"
+    },
+    {
+      "id": "rare-earth",
+      "group": "테마 분석",
+      "title": "희토류 테마 흐름",
+      "desc": "국내 9종목 급등일과 다음 이틀 흐름",
+      "date": "2026-12-23",
+      "file": "pages/rare-earth.html"
+    },
+    {
+      "id": "ces-robot-chain",
+      "group": "테마 분석",
+      "title": "CES 전후 로봇 밸류체인",
+      "desc": "현대차·LG전자 연관 12종목, 2019~2026 CES 개막 전후 흐름",
+      "date": "2026-12-24",
+      "file": "pages/ces-robot-chain.html"
+    },
+    {
+      "id": "market-brief-2026-12",
+      "group": "브리핑",
+      "title": "미장 브리핑 2026.12",
+      "desc": "12월 미국 증시 브리핑",
+      "date": "2026-12",
+      "file": "pages/market-brief-2026-12.html"
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>미장 브리핑 2026.12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Libre+Franklin:wght@600;800&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+img{max-width:100%}
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf6f1,#15120f);--paper:light-dark(#ffffff,#1e1a16);--ink:light-dark(#1a1714,#f1ebe4);--mute:light-dark(#6d655d,#a89f95);
+--rule:light-dark(#e6ddd3,#342d27);--up:light-dark(#d0112b,#ff5a6a);--dn:light-dark(#1656c2,#5d9bff);--flat:light-dark(#8a8178,#8f877e);
+--teal:light-dark(#0d7680,#4fc1c6);--upbg:light-dark(#fde6e8,#3a1a1e);--dnbg:light-dark(#e3ecfb,#16243d);--mixbg:light-dark(#fbf0d9,#3a3020);--mix:light-dark(#9a6b00,#f0c15a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+p,li,td,.link,.lede{text-wrap:pretty}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header.mast{padding-block:28px 18px;border-bottom:3px double var(--ink)}
+.mast h1{font:800 clamp(30px,6vw,44px)/1.05 "Libre Franklin","IBM Plex Sans KR",sans-serif;letter-spacing:-.02em;margin:0}
+.mast h1 span{font-family:"IBM Plex Sans KR",sans-serif;font-weight:700}
+.mast p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.prev{color:var(--teal);font-size:14px;text-decoration:none;white-space:nowrap}
+.mhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.mtools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-14px 0 14px}
+.mtools .theme{margin-left:auto}
+.theme{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:2px;background:var(--paper)}
+.theme button{font:500 13px "IBM Plex Sans KR",sans-serif;color:var(--mute);background:none;border:0;border-radius:999px;padding:5px 11px;cursor:pointer;min-height:32px}
+.theme button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.strip{margin-top:18px}
+.strip .lbl{display:none;gap:12px;font-size:12px;color:var(--mute);margin-bottom:6px}
+.cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.dow{font-size:13px;color:var(--mute);text-align:center}
+.cell{border:1px solid transparent;border-radius:8px;padding:6px;min-height:36px;font-size:13px;line-height:1.2;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:3px}
+.cell.off{color:var(--mute);opacity:.4}
+.cell.has{cursor:pointer;background:var(--paper);border-color:var(--rule)}
+.cell.has:hover,.cell.last{border-color:var(--ink)}
+.cell b{font:600 12px "Libre Franklin",sans-serif;color:var(--mute)}
+.cell.last b{color:var(--ink)}
+.cell .n{display:flex;justify-content:space-between;align-items:baseline;gap:4px;font:800 14px "Libre Franklin",sans-serif;white-space:nowrap;padding:2px 5px;border-radius:4px;font-variant-numeric:tabular-nums}
+.cell .n.up{background:var(--upbg)}.cell .n.dn{background:var(--dnbg)}.cell .n.fl{background:var(--rule)}
+.cell .n i{font:500 11px "IBM Plex Sans KR",sans-serif;font-style:normal;color:var(--mute)}
+.cell.blank{visibility:hidden}
+.up{color:var(--up)}.dn{color:var(--dn)}.fl{color:var(--flat)}
+main{padding-block:18px 40px}
+.state{padding:28px 0;color:var(--mute)}
+details.issue{border-bottom:1px solid var(--rule)}
+details.issue>summary{list-style:none;cursor:pointer;padding:14px 0;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+details.issue>summary::-webkit-details-marker{display:none}
+.sdate{font:800 15px "Libre Franklin","IBM Plex Sans KR",sans-serif;white-space:nowrap}
+.shead{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.schips{display:flex;gap:6px}
+.chip{font:600 13px "Libre Franklin","IBM Plex Sans KR",sans-serif;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.chip.up{background:var(--upbg)}.chip.dn{background:var(--dnbg)}.chip.fl{background:var(--rule)}
+.caret{display:inline-block;transition:transform .2s;color:var(--mute);margin-left:4px}
+details[open]>summary .caret{transform:rotate(90deg)}
+details.issue.today{border:0}
+details.issue.today>summary{display:none}
+.body{padding-bottom:28px}
+.kicker{font-size:14px;color:var(--mute);margin:4px 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:4px;background:var(--mixbg);color:var(--mix);margin-left:6px;vertical-align:2px}
+h2.head{font:700 clamp(24px,4.6vw,32px)/1.2 "IBM Plex Sans KR",sans-serif;letter-spacing:-.02em;margin:6px 0 10px}
+.lede{font-size:17px;margin:0 0 18px;border-left:3px solid var(--ink);padding-left:12px}
+section.blk{margin-top:36px}
+h3{font-size:21px;font-weight:700;letter-spacing:-.01em;margin:0 0 12px;padding:0 0 8px 12px;border-bottom:2px solid var(--ink);border-left:5px solid var(--teal);display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;line-height:1.25}
+h3 small{font-size:13px;color:var(--mute);font-weight:400;letter-spacing:0}
+.idx{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:6px 12px;align-items:center}
+.idx .nm{font-weight:600;white-space:nowrap}
+.idx .lv{font-size:13px;color:var(--mute);font-weight:400;margin-left:6px}
+.track{position:relative;height:14px}
+.track::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--rule)}
+.bar{position:absolute;top:2px;height:10px;border-radius:2px}
+.bar.up{background:var(--up)}.bar.dn{background:var(--dn)}
+.pct{font:800 16px "Libre Franklin",sans-serif;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0;line-height:1.65}
+.note b,.link b{font-weight:600;color:var(--ink)}
+.night .note{padding-top:10px;border-top:1px solid var(--rule)}
+.it{display:inline-block;max-width:100%}
+.lede,ul.drv li>span:last-child,.tt td,ol.sch span{line-height:1.65}
+.brd{margin-top:18px}
+.brd h4{font-size:16px;font-weight:700;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.brd h4 small{font-size:13px;color:var(--mute);font-weight:400}
+.brow{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 12px;align-items:center;padding:6px 0}
+.brow .bn{font-weight:600;font-size:14px;white-space:nowrap}
+.sbar{display:flex;height:22px;border-radius:4px;overflow:hidden;gap:2px}
+.sbar span{display:flex;align-items:center;font:800 13px "Libre Franklin",sans-serif;color:#fff;padding:0 7px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sbar .u{background:var(--up)}.sbar .d{background:var(--dn);justify-content:flex-end}
+.bcnt{grid-column:2;display:flex;justify-content:space-between;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+ul.drv{list-style:none;margin:0;padding:0}
+ul.drv li{padding:9px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:auto 1fr;gap:10px}
+ul.drv li:last-child{border:0}
+ul.drv .k{font-weight:700;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.sec h4{font-size:16px;font-weight:700;margin:0 0 8px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 64px max-content;gap:8px;align-items:center;padding:4px 0;font-size:14px}
+.srow .s{height:8px;border-radius:2px}
+.srow .v{font:600 14px "Libre Franklin",sans-serif;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wk{margin-top:14px;font-size:14px}
+.wk b{font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-size:13px;color:var(--mute);font-weight:500;text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule)}
+td{padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.st{font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;display:inline-block}
+.st.up{background:var(--upbg)}.st.dn{background:var(--dnbg)}.st.mix{background:var(--mixbg);color:var(--mix)}
+.tn{font-weight:600;white-space:nowrap}
+.watch{font-size:12px;color:var(--teal);display:block;font-weight:500}
+.link{margin-top:12px;padding:10px 12px;background:var(--paper);border:1px solid var(--rule);border-radius:6px;font-size:15px}
+ol.sch{list-style:none;margin:0;padding:0}
+ol.sch li{display:grid;grid-template-columns:7.5em 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule)}
+ol.sch b{white-space:nowrap}
+.night{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:16px}
+.nbig{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.nbig .p{font:800 clamp(34px,8vw,48px)/1 "Libre Franklin",sans-serif;letter-spacing:-.02em}
+.nbig .c{font:800 20px "Libre Franklin",sans-serif}
+.range{position:relative;height:46px;margin:18px 6px 6px}
+.range .ln{position:absolute;left:0;right:0;top:20px;height:6px;background:var(--rule);border-radius:3px}
+.range .mk{position:absolute;top:12px;width:2px;height:22px;transform:translateX(-1px)}
+.range .mk.f{background:var(--up);width:4px;transform:translateX(-2px)}
+.range .mk.b{background:var(--mute)}
+.range .t{position:absolute;top:-4px;font-size:12px;color:var(--mute);transform:translateX(-50%);white-space:nowrap}
+.range .e{position:absolute;top:30px;font-size:12px;color:var(--mute);white-space:nowrap}
+.src{font-size:13px;color:var(--mute);margin-top:24px}
+.rel{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.rel span{font:600 13px "IBM Plex Sans KR",sans-serif;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.rel b{font:800 13px "Libre Franklin",sans-serif;margin-left:5px;font-variant-numeric:tabular-nums}
+.rel .up{background:var(--upbg)}.rel .dn{background:var(--dnbg)}.rel .fl{background:var(--rule);color:var(--mute)}
+.rel span{color:var(--ink)}.rel .up b{color:var(--up)}.rel .dn b{color:var(--dn)}
+details.meta{font-size:13px;color:var(--mute);margin-top:6px}
+details.meta summary{cursor:pointer;width:fit-content}
+details.meta ul{margin:6px 0 0;padding-left:18px}
+details.meta li{margin:4px 0;line-height:1.6}
+.disc{font-size:13px;color:var(--mute);margin-top:4px}
+@media(max-width:600px){.strip .lbl{display:flex}.cell .n i{display:none}.cell .n{font-size:12px;padding:2px 3px;justify-content:center}.cell{padding:4px;min-height:32px}.two{grid-template-columns:minmax(0,1fr)}details.issue>summary{grid-template-columns:auto 1fr}.schips{grid-column:1/-1}table{font-size:13px}th,td{padding:7px 5px}.cell{min-height:50px;padding:4px}ol.sch li{grid-template-columns:6.5em 1fr}.tt thead{display:none}.tt tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:10px 0;border-bottom:1px solid var(--rule)}.tt td{border:0;padding:0}.tt td:nth-child(3),.tt td:nth-child(4){grid-column:1/-1}.tt td:nth-child(4){color:var(--mute)}.tt .watch{display:inline;margin-left:6px}.brow{grid-template-columns:minmax(0,1fr)}.bcnt{grid-column:1}}
+@media(prefers-reduced-motion:reduce){.caret{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="mast">
+  <div class="mtools">
+    <a class="prev" id="prevlink" hidden>← 지난달</a>
+    <div class="theme" role="group" aria-label="화면 테마">
+      <button type="button" data-t="light">밝게</button><button type="button" data-t="dark">어둡게</button>
+    </div>
+  </div>
+  <div class="mhead">
+    <h1>미장 브리핑 <span id="mlabel">2026년 12월</span></h1>
+  </div>
+  <p>매 거래일 아침, 직전 미국 정규장과 코스피200 야간선물</p>
+  <div class="strip">
+    <div class="lbl"><span>위 나스닥</span><span>아래 야간선물</span></div>
+    <div class="cal" id="cal"></div>
+  </div>
+</header>
+<main id="issues"><p class="state" id="state">브리핑을 불러오는 중…</p></main>
+</div>
+
+<script type="application/json" id="briefing-data">[{"breadth": "AI 대형주에 매도가 몰린 장. 주간으로는 나스닥 +0.2%, 러셀 +0.8%, S&P·다우 보합.", "breadthStats": [{"dn": 1407, "name": "NYSE", "up": 1294}, {"dn": 3081, "name": "나스닥", "up": 1907}, {"dn": 246, "name": "시총 상위 500", "up": 248}], "date": "2026-12-07", "drivers": [{"k": "오픈AI 매출 미달", "t": "WSJ 보도(포춘 인용): 11월 말 연환산 매출 약 500억 달러로 내부 기대보다 약 20% 부족. AI 투자 회수 의구심 재점화"}, {"k": "엔비디아 -7.8%", "t": "장 마감 후 3분기 10-Q 지연 공시(내부통제 중대한 취약점·수출통제 위반 여부 조사). 시간외 -3.7%. AMD·브로드컴 약 -8%, 오라클 -9.4%, 코어위브 -12%"}, {"k": "고용 -6천 명", "t": "11월 비농업 고용 -6천(예상 +8~9만), 9·10월 합계 7.8만 하향. 10년물 약 8bp 내린 5.01%"}, {"k": "방어·금 순환", "t": "헬스케어(일라이릴리 +2.4%, J&J +1.5%)와 금(+1.0%, 온스당 3,810달러)으로 자금 이동"}], "headline": "오픈AI·엔비디아 쇼크: 반도체 -6.6%, VIX 21.7", "indices": [{"level": "24,186.78", "name": "나스닥", "pct": -2.37}, {"level": "7,297.07", "name": "S&P500", "pct": -1.47}, {"level": "50,760.79", "name": "다우", "pct": -0.77}, {"level": "2,772.90", "name": "러셀2000", "pct": -0.21}, {"level": "21.67", "name": "VIX", "pct": 17.39}], "meta": ["세션: 월요일 아침이라 일요일 밤 세션이 없어 금요일 밤(12/4 18:00~12/5 06:00) 세션을 씀.", "20시 값 출처: ① 키움 OpenAPI에 선물 조회 API 없음 → ② 내장 브라우저로 mokdon 1시간봉 20:00 시가(820.15) 확인.", "출처 차이: 최종가 826.30은 kred·sonmul 일치. 고가 832.60(kred) vs 831.95(hangon), 저가 813.55 vs 813.30.", "기준가: 선물 정규장 종가 813.30은 야간 사이트 기준가(기사 직접 확인 못 함).", "하이닉스 ADR: 나스닥 SKHY 종가 132.32(stockanalysis)."], "night": {"base": 813.3, "contract": "12월물", "implication": "금요일 코스피가 -5% 먼저 급락한 뒤라 야간선물은 +1.6% 반등했다. 다만 미국 반도체가 추가로 6% 넘게 빠져 반도체 대형주 중심으로 상승폭이 줄 수 있다(단정 아님).", "notes": ["흐름: 20시 820선 → 21시대 822~827 → 새벽 고점 832.60까지 오른 뒤 826.30(+1.60%)에 마감. 미국 고용 쇼크·엔비디아 급락에도 낮에 코스피가 -5% 먼저 빠진 반작용으로 꾸준히 올랐다.", "정규장: 코스피 5,241.55(-5.01%, 14:43 매도 사이드카), 코스피200 선물 장중 814.88까지 하락. 외국인 선물 약 1조5,640억 순매수."], "pct": 1.6, "price": 826.3, "range": {"hi": 832.6, "lo": 813.55}, "related": [{"name": "필반지수", "pct": -6.4}, {"name": "마이크론", "pct": -4.47}, {"name": "하이닉스 ADR", "pct": -5.77}, {"name": "샌디스크", "pct": 1.33}], "rows": [{"chg": 13, "label": "전체 (12/5 토 06:00 최종)", "pct": 1.6, "price": 826.3}, {"chg": 6.85, "label": "20시 기준 (12/4 금 20:00)", "pct": 0.84, "price": 820.15}], "session": "12/4(금) 18:00 ~ 12/5(토) 06:00"}, "schedule": [{"d": "12/8(화)", "t": "FOMC 시작. 스페이스X 보호예수 해제(약 8억 주). 룰루레몬·시놉시스 실적(장 마감 후)"}, {"d": "12/9(수)", "t": "FOMC 결정(한국 12/10 새벽 04시, 워시 의장 회견 04:30). 0.25%p 인상 전망 우세. 브로드컴·어도비 실적(장 마감 후)"}, {"d": "12/10(목)", "t": "11월 CPI(한국 22:30). 코스트코 실적(장 마감 후)"}, {"d": "12/11(금)", "t": "미 정부 예산 시한 만료(셧다운 위험)"}], "sectorsDown": [{"name": "반도체", "pct": -6.61}, {"name": "금융 복합기업", "pct": -5.79}, {"name": "반도체 장비·소재", "pct": -5.28}, {"name": "전기장비·부품", "pct": -5.27}, {"name": "독립 발전사업자", "pct": -4.84}, {"name": "전자부품", "pct": -4.51}], "sectorsUp": [{"name": "식료품 유통", "pct": 3.31}, {"name": "컨설팅", "pct": 2.41}, {"name": "의료시설", "pct": 2.35}, {"name": "철강", "pct": 2.35}, {"name": "금", "pct": 2.28}, {"name": "전문 비즈니스 서비스", "pct": 2.13}], "sources": ["CEO Economy", "The Company Chronicle", "StockTitan", "Swingfolio", "The Canadian Vanguard", "The Inference", "Trading Economics", "Finviz(업종)", "시사저널e", "kimkj", "hangon", "sonmul", "kred.dev", "mokdon", "Yahoo Finance", "Business Journal(AP)", "TradingKey", "Nacionale", "Newsquawk", "Regards of Wallstreet", "TECHi", "JournalArta", "LA NACION(AP)", "STL.News", "StockAnalysis(SKHY)"], "summary": "오픈AI 매출 기대 미달 보도와 엔비디아 10-Q 지연 공시에 AI 반도체·전력 인프라가 급락하고 VIX가 17% 뛰었다. 보안 실적주와 헬스케어·금으로는 돈이 옮겨갔고, 양자·크립토는 차익실현과 비트코인 급락에 약세였다.", "test": false, "themeLink": "오픈AI 매출 부진과 엔비디아 공시 이슈가 반도체 → 전력 인프라 → 네오클라우드·오라클로 번졌다. 양자 암호 위협 재료는 보안주엔 호재, 크립토엔 악재로 작용 중이고, 자금은 헬스케어와 금으로 피신했다.", "themes": [{"day": "반도체 업종 -6.6%, 필라델피아 반도체 -6.4%, NVDA -7.8%, AMD -8.0%, AVGO -7.8%, INTC -7.2%, MU -4.5%", "name": "AI 반도체", "note": "AI 투자 회수 의구심 + 엔비디아 내부통제 이슈. 주간으론 SOX +1.9%. 12/9(수) 브로드컴 실적이 분기점", "status": "down", "watch": true}, {"day": "GE버노바 -6.7%, 버티브 -6.8%, 전기장비 -5.3%, 독립 발전사 -4.8%, 코어위브 -12%, 네비우스 -11.5%", "name": "AI 전력·데이터센터 인프라", "note": "주간으로는 전기장비가 +11.7%로 1위. 급등 뒤 하루 만에 대량 차익실현", "status": "down", "watch": true}, {"day": "오라클 -9.4%, 마이크로소프트 -3.7%, 소프트웨어 ETF IGV -1.3%, 세레브라스 -17.7%", "name": "AI 클라우드·소프트웨어", "note": "오픈AI 매출 부진이 클라우드 계약 기대까지 흔듦. 소프트웨어는 반도체보다 낙폭 작음", "status": "down", "watch": false}, {"day": "테슬라 -3.4%(TradingKey; 다른 출처 -3.3%). 심보틱·테라다인·ISRG·BOTZ 수치 미확인", "name": "피지컬AI·로봇", "note": "AI 위험회피에 테슬라 동반 약세. 로봇 개별주 종가는 확인 못 함", "status": "down", "watch": true}, {"day": "센티넬원 +20.0%, 포티넷 +8.3%(스코샤 상향), 클라우드플레어 +2.8%, PANW +1.0%, CRWD -1.6%, ZS -1.9%", "name": "사이버보안", "note": "주간 클라우드플레어 +29%, FTNT +28%, PANW +27%, CRWD +23%. 미 정부 포스트퀀텀 암호 전환 권고(12/2)가 재료, 금요일 나스닥 급락에도 상승분 유지", "status": "up", "watch": true}, {"day": "IONQ -10.5%(30.99달러), RGTI -11.2%, QBTS -10.6%, QUBT -9.3%", "name": "양자컴퓨팅", "note": "암호 위협 재료로 주간 IONQ +24%, RGTI·QBTS +25% 급등 뒤 금요일 대량 차익실현", "status": "mixed", "watch": true}, {"day": "비트코인 약 4.8만 달러(24시간 약 -11%), MSTR -9.2%, COIN -6.2%", "name": "크립토", "note": "12/3 실현가격 붕괴에 이어 5만 달러 하회. 양자 암호 위협 재료도 부담", "status": "down", "watch": true}, {"day": "금 선물 +1.0%(온스당 3,810달러), 금 업종 +2.3%", "name": "금", "note": "위험회피와 금리 하락 수혜. 은도 +0.9%", "status": "up", "watch": false}, {"day": "일라이릴리 +2.4%, J&J +1.5%, 의료시설 +2.4%", "name": "헬스케어·방어주", "note": "AI에서 빠진 돈의 피난처", "status": "up", "watch": false}], "usDate": "2026-12-04", "week": {"down": "백화점 -8.0%, 리조트·카지노 -6.8%, 석탄 -6.5%, 신발·액세서리 -6.3%, 의류 소매 -6.0%", "up": "전기장비·부품 +11.7%, 재생에너지 유틸 +11.0%, 컴퓨터 하드웨어 +11.0%, 통신장비 +9.8%, 응용 소프트웨어 +7.7%"}}]</script>
+<script>
+{
+const MONTH = "2026-12";
+const PREV_URL = "";
+const DOW = ["일","월","화","수","목","금","토"];
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = v => typeof v === "number" && isFinite(v);
+const cls = v => !num(v) ? "fl" : v > 0 ? "up" : v < 0 ? "dn" : "fl";
+const sgn = (v, d = 2) => !num(v) ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
+const pct = (v, d = 2) => num(v) ? sgn(v, d) + "%" : "미확인";
+const arrow = v => !num(v) ? "" : v > 0 ? "▲" : v < 0 ? "▼" : "–";
+const stCls = s => s === "up" ? "up" : s === "down" ? "dn" : "mix";
+const stTxt = s => s === "up" ? "강세" : s === "down" ? "약세" : "혼조";
+const MIN = 25;
+const joinShort = text => {
+  const out = [];
+  for (const s of text.split(/(?<=\.)\s+(?=\S)/)) {
+    const last = out.length - 1;
+    if (last >= 0 && (out[last].length < MIN || s.length < MIN)) out[last] += " " + s;
+    else out.push(s);
+  }
+  return out.map(esc).join("<br>");
+};
+const para = (t, label = false) => {
+  let txt = String(t ?? ""), head = "";
+  if (label) { const m = txt.match(/^([^:\n]{1,14}):\s*/); if (m) { head = m[1]; txt = txt.slice(m[0].length); } }
+  const body = txt.split(/\n/).map(joinShort).join("<br>");
+  if (!head) return body;
+  return `<b>${esc(head)}</b>` + (txt.length < MIN * 2 && !body.includes("<br>") ? " " : "<br>") + body;
+};
+const items = t => esc(t).split(/,\s+/).map(x => `<span class="it">${x}</span>`).join(", ");
+const mdLabel = d => { const [y,m,dd] = d.split("-").map(Number); const dt = new Date(y, m-1, dd); return `${m}/${dd}(${DOW[dt.getDay()]})`; };
+
+const TKEY = "briefing-theme";
+function applyTheme(t) {
+  if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.dataset.theme = t;
+  document.querySelectorAll(".theme button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t)));
+}
+let saved = "";
+try { saved = localStorage.getItem(TKEY) || ""; } catch (e) {}
+applyTheme(saved);
+document.querySelector(".theme").addEventListener("click", ev => {
+  const b = ev.target.closest("button[data-t]"); if (!b) return;
+  applyTheme(b.dataset.t);
+  try { localStorage.setItem(TKEY, b.dataset.t); } catch (e) {}
+});
+
+const [Y, M] = MONTH.split("-").map(Number);
+document.getElementById("mlabel").textContent = `${Y}년 ${M}월`;
+if (PREV_URL.startsWith("https://")) { const a = document.getElementById("prevlink"); a.href = PREV_URL; a.hidden = false; }
+
+function calendar(byDate) {
+  const days = new Date(Y, M, 0).getDate();
+  const lastKey = Object.keys(byDate).sort().pop();
+  let html = ["월","화","수","목","금"].map(d => `<div class="dow">${d}</div>`).join("");
+  const first = new Date(Y, M-1, 1).getDay();
+  const lead = first === 0 || first === 6 ? 0 : first - 1;
+  html += Array(lead).fill('<div class="cell blank"></div>').join("");
+  for (let d = 1; d <= days; d++) {
+    const dt = new Date(Y, M-1, d), w = dt.getDay();
+    if (w === 0 || w === 6) continue;
+    const day = `${MONTH}-${String(d).padStart(2,"0")}`, e = byDate[day];
+    const key = e ? e.date : day;
+    if (!e) { html += `<div class="cell off"><b>${d}</b></div>`; continue; }
+    const nq = (e.indices || []).find(i => /나스닥/.test(i.name));
+    const nf = e.night && num(e.night.pct) ? e.night.pct : null;
+    html += `<a class="cell has${day === lastKey ? " last" : ""}" href="#d-${key}" data-k="${key}"><b>${d}</b><span class="n ${cls(nq?.pct)}"><i>나스닥</i>${nq ? pct(nq.pct,1) : "휴장"}</span><span class="n ${cls(nf)}"><i>야간</i>${nf !== null ? pct(nf,1) : "—"}</span></a>`;
+  }
+  document.getElementById("cal").innerHTML = html;
+}
+
+function idxBlock(list) {
+  const max = Math.max(1, ...list.filter(i => num(i.pct) && !/VIX/i.test(i.name)).map(i => Math.abs(i.pct)));
+  return `<div class="idx">${list.map(i => {
+    const vix = /VIX/i.test(i.name), w = num(i.pct) && !vix ? Math.min(50, Math.abs(i.pct) / max * 50) : 0;
+    const c = cls(i.pct);
+    const pos = i.pct >= 0 ? `left:50%;width:${w}%` : `left:${50-w}%;width:${w}%`;
+    return `<div class="nm">${esc(i.name)}<span class="lv">${esc(i.level ?? "")}</span></div><div class="track"><div class="bar ${c}" style="${pos}"></div></div><div class="pct ${cls(i.pct)}">${pct(i.pct)}</div>`;
+  }).join("")}</div>`;
+}
+
+function breadthBlock(list) {
+  const rows = (list || []).filter(b => num(b.up) && num(b.dn) && b.up + b.dn > 0);
+  if (!rows.length) return "";
+  const fmt = n => n.toLocaleString("ko-KR");
+  return `<div class="brd"><h4>상승 · 하락 종목 비율 <small><b class="up">상승</b> / <b class="dn">하락</b> 종목 수</small></h4>${rows.map(b => {
+    const u = b.up / (b.up + b.dn) * 100, d = 100 - u;
+    return `<div class="brow"><span class="bn">${esc(b.name)}</span><div><div class="sbar" role="img" aria-label="${esc(b.name)} 상승 ${Math.round(u)}%, 하락 ${Math.round(d)}%"><span class="u" style="flex:${u.toFixed(2)} 1 0">${u >= 14 ? Math.round(u) + "%" : ""}</span><span class="d" style="flex:${d.toFixed(2)} 1 0">${d >= 14 ? Math.round(d) + "%" : ""}</span></div>
+    <div class="bcnt"><span class="up">상승 ${fmt(b.up)}</span><span class="dn">하락 ${fmt(b.dn)}</span></div></div></div>`;
+  }).join("")}</div>`;
+}
+
+function secList(list, dir) {
+  const max = Math.max(1, ...list.map(s => Math.abs(s.pct || 0)));
+  return list.map(s => `<div class="srow"><span>${esc(s.name)}</span><span class="s" style="background:var(--${dir});width:${Math.abs(s.pct||0)/max*100}%"></span><span class="v ${cls(s.pct)}">${pct(s.pct)}</span></div>`).join("");
+}
+
+function nightBlock(n) {
+  if (!n) return "";
+  if (n.none) return `<section class="blk"><h3>코스피200 야간선물</h3><p>${esc(n.none)}</p></section>`;
+  const rows = (n.rows || []).map(r => `<tr><td>${esc(r.label)}</td><td style="white-space:nowrap">${num(r.price) ? r.price.toFixed(2) : esc(r.note || "미확인")}</td><td class="${cls(r.pct)}" style="white-space:nowrap">${num(r.pct) ? `${sgn(r.chg)} (${pct(r.pct)})` : esc(r.note || "미확인")}</td></tr>`).join("");
+  let range = "";
+  if (n.range && num(n.range.lo) && num(n.range.hi) && n.range.hi > n.range.lo) {
+    const L = n.range.lo, H = n.range.hi, P = v => ((v - L) / (H - L) * 100).toFixed(1);
+    const fin = num(n.price) ? `<div class="mk f" style="left:${P(n.price)}%"></div><div class="t" style="left:${P(n.price)}%">최종 ${n.price.toFixed(2)}</div>` : "";
+    const base = num(n.base) && n.base >= L && n.base <= H ? `<div class="mk b" style="left:${P(n.base)}%"></div>` : "";
+    range = `<div class="range"><div class="ln"></div>${base}${fin}<div class="e" style="left:0">저 ${L.toFixed(2)}</div><div class="e" style="right:0">고 ${H.toFixed(2)}</div></div>`;
+  }
+  return `<section class="blk"><h3>코스피200 야간선물 <small>${esc(n.contract || "")} · ${esc(n.session || "")}</small></h3>
+  <div class="night"><div class="nbig"><span class="p">${num(n.price) ? n.price.toFixed(2) : "미확인"}</span><span class="c ${cls(n.pct)}">${arrow(n.pct)} ${pct(n.pct)}</span><span class="kicker">정규장 종가 ${num(n.base) ? n.base.toFixed(2) : "미확인"} 대비</span></div>
+  ${(n.related || []).length ? `<div class="rel">${n.related.map(r => `<span class="${cls(r.pct)}">${esc(r.name)}<b>${pct(r.pct)}</b></span>`).join("")}</div>` : ""}
+  ${range}
+  <div class="scroll"><table><thead><tr><th>기준</th><th>가격</th><th>등락</th></tr></thead><tbody>${rows}</tbody></table></div>
+  ${(n.notes || []).map(t => `<p class="note">${para(t, true)}</p>`).join("")}
+  ${n.implication ? `<p class="link"><b>오늘 출발 시사점</b><br>${para(n.implication)}</p>` : ""}</div></section>`;
+}
+
+function issueBody(e) {
+  const T = e.themes || [];
+  return `<div class="body">
+  <p class="kicker">${esc(mdLabel(e.date))} 아침 브리핑 · 미국 ${esc(e.usDate ? mdLabel(e.usDate) : "")} 마감 기준${e.test ? '<span class="tag">테스트 실행</span>' : ""}</p>
+  <h2 class="head">${esc(e.headline)}</h2>
+  <p class="lede">${para(e.summary)}</p>
+  ${e.usClosed ? `<section class="blk"><h3>미국 증시</h3><p>${esc(e.usClosed)}</p></section>` : `
+  <section class="blk"><h3>지수 <small>전일 대비</small></h3>${idxBlock(e.indices || [])}${breadthBlock(e.breadthStats)}${e.breadth ? `<p class="note">${para(e.breadth)}</p>` : ""}</section>
+  <section class="blk"><h3>핵심 재료</h3><ul class="drv">${(e.drivers || []).map(d => `<li><span class="k">${esc(d.k)}</span><span>${para(d.t)}</span></li>`).join("")}</ul></section>
+  <section class="blk"><h3>Finviz 업종 등락 <small>일간</small></h3><div class="two">
+    <div class="sec"><h4 class="dn">하락 TOP</h4>${secList(e.sectorsDown || [], "dn")}</div>
+    <div class="sec"><h4 class="up">상승 TOP</h4>${secList(e.sectorsUp || [], "up")}</div></div>
+    ${e.week ? `<p class="wk"><b>주간 상위</b> ${esc(e.week.up)}<br><b>주간 하위</b> ${esc(e.week.down)}</p>` : ""}</section>
+  <section class="blk"><h3>테마 점검 <small>주목 테마는 등락이 작아도 포함</small></h3>
+    <div class="scroll"><table class="tt"><thead><tr><th>테마</th><th>상태</th><th>당일</th><th>흐름·메모</th></tr></thead><tbody>
+    ${T.map(t => `<tr><td class="tn">${esc(t.name)}${t.watch ? '<span class="watch">주목 테마</span>' : ""}</td><td><span class="st ${stCls(t.status)}">${stTxt(t.status)}</span></td><td>${items(t.day)}</td><td>${para(t.note)}</td></tr>`).join("")}
+    </tbody></table></div>${e.themeLink ? `<p class="link">${para(e.themeLink)}</p>` : ""}</section>
+  <section class="blk"><h3>이번 주 일정</h3><ol class="sch">${(e.schedule || []).map(s => `<li><b>${esc(s.d)}</b><span>${para(s.t)}</span></li>`).join("")}</ol></section>`}
+  ${nightBlock(e.night)}
+  <p class="src">출처: ${esc((e.sources || []).join(", "))}</p>
+  ${(e.meta || []).length ? `<details class="meta"><summary>작업 메모</summary><ul>${e.meta.map(t => `<li>${para(t, true)}</li>`).join("")}</ul></details>` : ""}
+  <p class="disc">투자 판단 참고용, 투자 권유 아님</p></div>`;
+}
+
+function summaryChips(e) {
+  const nq = (e.indices || []).find(i => /나스닥/.test(i.name));
+  const nf = e.night && num(e.night.pct) ? e.night.pct : null;
+  return `<span class="chip ${cls(nq?.pct)}">나스닥 ${nq ? pct(nq.pct,1) : "휴장"}</span><span class="chip ${cls(nf)}">야간 ${nf !== null ? pct(nf,1) : "—"}</span>`;
+}
+
+function render(entries) {
+  const byDate = {}; entries.forEach(e => { byDate[e.usDate || e.date] = e; });
+  calendar(byDate);
+  const main = document.getElementById("issues");
+  if (!entries.length) { main.innerHTML = '<p class="state">이번 달 브리핑이 없습니다.</p>'; return; }
+  main.innerHTML = entries.map((e, i) => `<details class="issue${i === 0 ? " today" : ""}" id="d-${esc(e.date)}" data-k="${esc(e.date)}"${i === 0 ? " open" : ""}>
+    <summary><span class="sdate">${esc(mdLabel(e.date))}<span class="caret">›</span></span><span class="shead">${esc(e.headline)}</span><span class="schips">${summaryChips(e)}</span></summary>${issueBody(e)}</details>`).join("");
+}
+
+document.getElementById("cal").addEventListener("click", ev => {
+  const a = ev.target.closest("a.cell.has"); if (!a) return;
+  const d = document.getElementById("d-" + a.dataset.k); if (d) d.open = true;
+});
+
+// 저장 시점의 브리핑 데이터를 파일에 내장
+const DATA = JSON.parse(document.getElementById("briefing-data").textContent);
+render(DATA.filter(e => e && typeof e.date === "string" && e.date.startsWith(MONTH)).sort((a, b) => b.date.localeCompare(a.date)));
+}
+</script>
+</body>
+</html>

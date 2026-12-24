@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[테마] 희토류 흐름 분석</title>
+<meta name="claude:search" content="희토류·희귀금속 테마 국내 9종목의 급등일과 그다음 이틀 흐름을 날짜별로 골라 보는 페이지. 막대 차트, 표, 시사점이 있다.">
+<style>
+:root{--bg:#f6f7f8;--card:#fff;--ink:#17191c;--sub:#62676e;--line:#e3e5e8;--up:#d93a3a;--dn:#2468d6}
+@media (prefers-color-scheme:dark){:root{--bg:#121315;--card:#1b1d20;--ink:#eceef0;--sub:#9aa0a7;--line:#2d3034;--up:#ff6b6b;--dn:#5b9bff}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 14px 40px}
+h1{font-size:21px;margin:0 0 4px}h2{font-size:16px;margin:26px 0 10px}p.s{color:var(--sub);margin:0;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.up{color:var(--up)}.dn{color:var(--dn)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<style>
+:root{--bg:#12102a;--card:#1d1a3e;--ink:#f4f1ff;--sub:#b3acd9;--line:#6c63b5;--up:#ff5c6c;--dn:#4fd8ff;--coin:#ffd23f;color-scheme:dark}
+body{background:var(--bg) linear-gradient(transparent 50%,rgba(255,255,255,.025) 50%) 0 0/100% 4px;font-family:Galmuri11,monospace;word-break:keep-all}
+h1{color:var(--coin);text-shadow:3px 3px 0 #b3264a}h2{color:var(--dn)}h2::before{content:"▶ ";color:var(--coin)}
+.card{border:3px solid var(--ink);border-radius:0;box-shadow:5px 5px 0 #000}
+#pick select,#pick button,#tabs button{border:3px solid var(--ink)!important;border-radius:0!important;box-shadow:3px 3px 0 #000;font-family:inherit!important}
+#pick button:active,#tabs button:active{transform:translate(3px,3px);box-shadow:none}
+#tabs button[aria-pressed=true]{background:var(--coin)!important;color:#12102a!important}
+.track i{border-radius:0!important;-webkit-mask:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 9px)}
+.tip strong{color:var(--coin)}
+#gov{margin:16px 0 0;padding:14px;border:3px solid var(--coin);box-shadow:5px 5px 0 #000;background:#2a2057}
+#gov b{display:block;font-size:18px;line-height:1.55;font-weight:700}#gov span{display:block;margin-top:8px;font-size:12px;color:var(--sub)}
+#gov em{font-style:normal;color:var(--coin)}
+</style>
+</head><body><main>
+<h1>희토류 테마 부각일 이후 흐름</h1>
+<p class="s">국내 9종목 · 최근 2년 · 2026-12-23 13:27 장중 기준 · 키움 OpenAPI</p>
+<div id="gov"><b>오늘은 2년 중 가장 넓은 급등. 과거 <em>다음 날은 장중에 올라도 종가는 밀리는 경우</em>가 더 많았다.</b><span>d일 7% 이상 52건의 d+1 중간값: 고가 +4.0% → 종가 -0.3% (상승 마감 44%)</span></div>
+<style>#pick{display:flex;gap:8px;margin:16px 0 8px}#pick select{flex:1;min-width:0;font:inherit;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}#pick button,#tabs button{font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:8px 14px;cursor:pointer}#tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}#tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.row{display:grid;grid-template-columns:8.5em 1fr 4.6em;gap:8px;align-items:center;padding:5px 0;font-size:13px}.track{position:relative;height:14px}.track i{position:absolute;top:0;bottom:0;border-radius:3px}.track b{position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--line)}.row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}th,td{padding:7px 3px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--sub);font-weight:500}.wrap{overflow-x:auto}</style>
+<h2>종목별 보기</h2>
+<div id="stk"><style>#stk select{width:100%;font:inherit;padding:9px 4px;border:3px solid var(--ink);box-shadow:3px 3px 0 #000;background:var(--card);color:var(--ink)}#stk label{display:block;font-size:13px;margin:10px 0}#stsum{margin:10px 0;font-size:13px}</style>
+<select id="stock" aria-label="종목 선택"><option value="">종목명을 선택하세요</option></select>
+<label><input type="checkbox" id="only"> 이 종목이 7% 이상 오른 날만</label>
+<div id="stsum" aria-live="polite"></div>
+<div class="card wrap" id="stcard" hidden><table id="sttbl"></table></div></div>
+<h2>날짜별 보기</h2>
+<div id="pick"><button id="prev" aria-label="이전 부각일">◀</button><select id="date" aria-label="부각일 선택"></select><button id="next" aria-label="다음 부각일">▶</button></div>
+<p class="s" id="sum" aria-live="polite"></p>
+<h2>차트</h2>
+<div class="card"><div id="tabs"></div><div id="chart"></div></div>
+<h2>종목별 수치</h2>
+<p class="s">d는 전일 대비, 나머지는 d 종가 대비(%). 거래대금은 d일(억원).</p>
+<div class="card wrap"><table id="tbl"></table></div>
+<style>.tip{margin:0 0 10px}.tip strong{display:block;margin-bottom:2px}</style>
+<h2>당일 1등 vs 다음 날 갭 1등</h2>
+<p class="s">과거 14번 중 같았던 날 6번, 달랐던 날 8번. 당일 1등의 다음 날 갭 중간값 +0.5%(상승 출발 8번). 당일 상위 3종목과 갭 상위 3종목은 평균 1.2개만 겹쳤습니다.</p>
+<div class="card wrap"><table id="gap"></table></div>
+<h2>시사점</h2>
+<div class="card">
+<p class="tip"><strong>1. 다음 날 고가와 종가의 차이가 큽니다</strong>해당 종목이 d일에 7% 이상 오른 52건에서 d+1 고가는 중간값 +4.0%(90%가 d 종가를 넘음)였지만, 종가는 -0.3%(오른 비율 44%)였습니다.</p>
+<p class="tip"><strong>2. 강하게 오른 종목일수록 다음 날 변동이 큽니다</strong>25% 이상 7건은 d+1 시초 +3.5%, 고가 +19.9%, 종가 +0.9%였습니다. 15% 이상 15건은 고가 +9.9%, 종가 -3.5%였습니다.</p>
+<p class="tip"><strong>3. 테마가 크게 터진 날 뒤에는 d+2가 약했습니다</strong>5종목 이상 급등한 2025-10-13, 2026-01-07, 2026-03-05는 d+2 평균이 모두 마이너스였습니다.</p>
+<p class="tip"><strong>4. 오늘은 과거보다 훨씬 강합니다</strong>9종목이 모두 오르고 8종목이 7% 이상인 것은 조회 기간에서 가장 넓은 상승입니다. 거래대금까지 보면 LS에코에너지가 주도주입니다.</p>
+<p class="tip"><strong>5. 확인할 것</strong>미·중 무역휴전 만료(1월 10일, 현지시간)를 앞둔 뉴스 흐름, 그리고 d+1에 상한가 종목의 거래대금이 이어지는지입니다.</p>
+<p class="tip"><strong>6. 당일 1등이 다음 날 갭 1등은 아닐 때가 더 많았습니다</strong>14번 중 8번은 달랐습니다. 당일 순위만으로 다음 날 갭을 가늠하기 어렵습니다.</p>
+<p class="s">표본이 작고 과거 통계일 뿐이며 매매 권유가 아닙니다. 부각일은 9종목 중 3개 이상이 7% 넘게 오른 날로, 뉴스는 확인하지 않았습니다. 일봉과 시세의 기준가가 일부 달라 약간의 오차가 있을 수 있습니다.</p>
+</div>
+<script>
+const D=[{"d":"20250203","d1":"20250204","d2":"20250205","rows":[["유니온머티리얼",13.8,-10.4,6.4,0.2,-1.8,467],["LS에코에너지",-3.7,0.3,4.4,3.8,-0.1,437],["유니온",27.3,-9.9,16.5,8.5,7.6,1318],["삼화전자",5.7,-5.4,4.0,0.1,-1.8,73],["제이에스링크",0.0,0.4,3.6,0.2,4.2,8],["현대비앤지스틸",6.2,-2.0,4.4,1.7,0.9,78],["노바텍",-0.2,0.1,3.0,2.2,4.8,23],["고려아연",-4.2,-0.4,2.9,1.3,0.8,173],["동국알앤에스",7.3,-7.1,3.6,-0.7,-2.2,276]]},{"d":"20250408","d1":"20250409","d2":"20250410","rows":[["유니온머티리얼",4.0,2.7,5.2,-7.2,-6.6,76],["LS에코에너지",1.1,-1.5,-0.2,-2.4,5.2,24],["유니온",10.2,1.4,11.2,-3.3,-4.4,1411],["삼화전자",0.0,-1.0,-0.7,-1.4,1.2,16],["제이에스링크",8.0,0.0,12.4,6.1,7.7,20],["현대비앤지스틸",2.9,-0.4,1.4,-3.5,0.8,5],["노바텍",26.0,3.5,9.9,-9.5,-8.1,919],["고려아연",-1.0,-1.1,1.1,-2.0,5.1,117],["동국알앤에스",4.4,1.5,2.1,-4.4,-2.5,14]]},{"d":"20250414","d1":"20250415","d2":"20250416","rows":[["유니온머티리얼",6.0,2.1,4.0,-0.2,-1.9,94],["LS에코에너지",2.8,2.3,11.0,8.4,1.3,46],["유니온",9.0,1.9,3.8,-1.9,1.3,652],["삼화전자",0.8,0.3,3.5,0.4,2.5,10],["제이에스링크",-3.2,0.0,8.8,8.5,13.7,34],["현대비앤지스틸",12.6,9.4,9.8,3.0,2.4,25],["노바텍",21.7,0.2,0.2,-5.3,7.6,776],["고려아연",-0.1,1.3,2.3,1.8,1.3,136],["동국알앤에스",5.6,3.0,5.0,0.2,1.0,99]]},{"d":"20251010","d1":"20251013","d2":"20251014","rows":[["유니온머티리얼",30.0,29.8,29.8,29.8,30.9,79],["LS에코에너지",3.9,4.8,6.1,4.4,-2.7,72],["유니온",15.1,17.4,25.4,20.9,4.4,191],["삼화전자",3.0,5.2,23.2,11.8,1.5,21],["제이에스링크",5.8,8.6,8.8,5.4,1.4,152],["현대비앤지스틸",0.0,16.8,18.6,6.6,5.3,3],["노바텍",8.0,19.6,23.3,12.7,11.2,37],["고려아연",5.0,13.1,25.6,19.5,43.6,480],["동국알앤에스",5.7,9.9,26.8,16.9,12.8,21]]},{"d":"20251013","d1":"20251014","d2":"20251015","rows":[["유니온머티리얼",29.8,1.8,21.3,0.9,2.3,294],["LS에코에너지",4.4,1.8,2.0,-6.9,3.4,217],["유니온",20.9,-7.4,0.7,-13.7,-17.6,737],["삼화전자",11.8,-0.4,-0.4,-9.2,-9.1,330],["제이에스링크",5.4,2.8,2.8,-3.9,-6.7,203],["현대비앤지스틸",6.6,2.2,2.4,-1.2,2.3,49],["노바텍",12.7,-3.3,1.5,-1.3,5.1,254],["고려아연",19.5,4.5,28.2,20.2,20.2,1438],["동국알앤에스",16.9,-5.3,5.8,-3.5,-7.6,431]]},{"d":"20251120","d1":"20251121","d2":"20251124","rows":[["유니온머티리얼",7.0,3.8,6.8,-0.3,1.0,43],["LS에코에너지",5.6,-5.8,-3.4,-6.2,-6.9,112],["유니온",2.7,-0.5,2.2,-1.1,-1.4,13],["삼화전자",3.8,-1.4,-0.9,-2.8,-5.4,3],["제이에스링크",9.4,-0.9,8.6,6.0,4.0,58],["현대비앤지스틸",2.1,-0.7,-0.6,-2.0,-2.3,1],["노바텍",9.3,0.7,3.1,-2.6,-6.0,35],["고려아연",-1.3,-0.6,1.5,0.3,-4.2,251],["동국알앤에스",2.9,0.0,1.7,-1.3,-1.7,2]]},{"d":"20260107","d1":"20260108","d2":"20260109","rows":[["유니온머티리얼",30.0,5.9,19.9,-6.4,-0.7,199],["LS에코에너지",-3.0,-1.3,-0.4,-1.7,-1.0,48],["유니온",20.0,-5.3,-2.1,-12.7,-13.6,832],["삼화전자",9.4,1.8,1.8,-5.3,-6.9,118],["제이에스링크",9.0,2.2,6.3,4.6,2.5,47],["현대비앤지스틸",2.4,2.9,2.9,-1.9,-0.4,21],["노바텍",13.9,-0.8,5.0,3.1,-8.1,304],["고려아연",3.9,-1.9,-1.0,-2.9,-7.8,503],["동국알앤에스",4.2,-1.5,0.9,-3.0,-3.6,139]]},{"d":"20260126","d1":"20260127","d2":"20260128","rows":[["유니온머티리얼",3.6,0.4,0.6,-1.4,-2.0,35],["LS에코에너지",1.8,0.0,1.5,0.6,4.3,126],["유니온",1.6,0.3,0.4,-0.6,0.2,11],["삼화전자",1.2,0.8,0.8,0.0,0.0,4],["제이에스링크",10.1,-6.0,-0.6,-4.4,-1.0,134],["현대비앤지스틸",11.0,-0.5,-0.5,-3.0,-6.9,98],["노바텍",-0.2,0.0,0.2,-2.8,-1.6,35],["고려아연",14.4,-1.3,1.8,1.3,-0.3,2807],["동국알앤에스",1.8,0.0,0.2,0.0,-0.2,3]]},{"d":"20260305","d1":"20260306","d2":"20260309","rows":[["유니온머티리얼",8.8,0.0,2.5,2.4,0.6,5],["LS에코에너지",10.1,-0.4,2.6,1.2,-6.1,66],["유니온",6.8,0.1,1.7,1.0,0.5,6],["삼화전자",8.4,0.0,4.4,2.9,-5.0,6],["제이에스링크",12.8,0.8,12.3,10.0,4.4,152],["현대비앤지스틸",10.9,-0.4,3.8,1.3,-1.4,87],["노바텍",12.5,0.7,10.2,4.4,-2.4,40],["고려아연",7.8,-1.2,2.7,-0.4,-9.3,584],["동국알앤에스",5.2,0.2,3.5,1.2,3.1,2]]},{"d":"20260615","d1":"20260616","d2":"20260617","rows":[["유니온머티리얼",0.8,1.3,4.9,2.2,1.8,2],["LS에코에너지",10.2,1.0,1.9,-2.1,6.0,215],["유니온",0.2,3.8,3.8,1.1,3.5,1],["삼화전자",29.8,7.5,29.9,11.1,0.2,75],["제이에스링크",8.3,0.7,2.1,1.1,-2.0,55],["현대비앤지스틸",-1.3,0.5,2.2,-0.4,-2.5,8],["노바텍",2.8,0.0,2.2,-0.3,-1.3,7],["고려아연",4.3,3.7,5.6,3.2,0.6,181],["동국알앤에스",0.7,0.7,5.5,1.2,0.3,1]]},{"d":"20260629","d1":"20260630","d2":"20260701","rows":[["유니온머티리얼",10.1,0.0,5.9,-5.7,-0.2,1],["LS에코에너지",10.0,1.7,2.7,-0.2,15.4,76],["유니온",8.5,2.4,2.4,-1.7,-0.7,1],["삼화전자",2.5,1.6,29.9,29.9,24.8,16],["제이에스링크",3.6,-2.8,6.4,3.5,0.4,42],["현대비앤지스틸",8.4,0.8,1.3,-3.4,-1.5,8],["노바텍",6.5,0.0,0.6,-3.7,-1.4,7],["고려아연",6.5,0.0,0.0,-4.0,-2.7,211],["동국알앤에스",4.7,0.0,1.8,1.3,3.2,0]]},{"d":"20260723","d1":"20260724","d2":"20260727","rows":[["유니온머티리얼",0.6,-0.8,4.2,-0.4,-1.8,1],["LS에코에너지",21.8,-1.9,-1.9,-11.7,-15.1,140],["유니온",2.6,0.0,3.7,-0.5,-0.5,1],["삼화전자",11.2,2.8,3.5,-7.5,1.0,271],["제이에스링크",6.1,-2.3,-0.9,-6.0,-4.7,23],["현대비앤지스틸",7.5,-0.6,1.7,-1.2,-2.3,6],["노바텍",3.8,-1.0,3.0,-3.0,-0.8,2],["고려아연",4.9,-2.5,4.0,3.1,-1.3,148],["동국알앤에스",1.5,-1.0,-0.1,-0.5,0.4,1]]},{"d":"20260731","d1":"20260803","d2":"20260804","rows":[["유니온머티리얼",3.7,0.0,4.2,1.8,3.0,1],["LS에코에너지",18.5,1.0,4.2,0.9,9.5,57],["유니온",3.6,0.0,8.6,1.1,5.7,1],["삼화전자",7.2,-2.8,4.7,0.0,2.1,41],["제이에스링크",4.3,0.0,3.1,-3.3,13.6,24],["현대비앤지스틸",6.9,0.5,3.7,0.0,3.5,7],["노바텍",6.9,-2.7,4.1,-0.3,4.3,3],["고려아연",8.0,-2.7,4.9,2.1,4.5,252],["동국알앤에스",6.4,0.0,3.2,1.4,4.3,0]]},{"d":"20261201","d1":"20261202","d2":"20261203","rows":[["유니온머티리얼",30.0,-0.3,1.1,-7.1,-7.3,4],["LS에코에너지",4.4,1.1,8.0,1.0,11.2,87],["유니온",9.7,0.6,0.8,-3.5,-0.4,15],["삼화전자",1.3,1.8,1.8,-1.8,2.5,1],["제이에스링크",10.6,0.2,4.7,-1.0,9.7,58],["현대비앤지스틸",2.2,1.0,2.3,-1.1,2.7,2],["노바텍",3.6,1.2,2.5,-1.1,3.8,4],["고려아연",1.0,-0.7,1.7,-1.4,4.9,126],["동국알앤에스",-1.2,-0.2,-0.2,-0.3,1.2,0]]},{"d":"20261223","d1":null,"d2":null,"rows":[["유니온머티리얼",30.0,null,null,null,null,14],["LS에코에너지",29.8,null,null,null,null,662],["유니온",28.44,null,null,null,null,139],["삼화전자",24.21,null,null,null,null,75],["제이에스링크",19.73,null,null,null,null,210],["현대비앤지스틸",12.51,null,null,null,null,88],["노바텍",13.87,null,null,null,null,107],["고려아연",6.73,null,null,null,null,363],["동국알앤에스",9.54,null,null,null,null,10]]}];
+const $=id=>document.getElementById(id);
+const K=[["d 당일",1],["d+1 시초",2],["d+1 고가",3],["d+1 종가",4],["d+2 종가",5]];
+let k=1,i=D.length-1;
+const fmt=v=>v==null?'–':(v>0?'+':'')+v.toFixed(1);
+const cls=v=>v>0?'up':v<0?'dn':'';
+const iso=s=>s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6);
+D.forEach((e,n)=>{const o=new Option(iso(e.d)+' · '+e.rows.filter(r=>r[1]>=7).length+'종목'+(e.d1?'':' (오늘)'),n);$('date').prepend(o)});
+K.forEach(([name,col])=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>{k=col;draw()};b.dataset.c=col;$('tabs').append(b)});
+function draw(){
+ const e=D[i];$('date').value=i;$('prev').disabled=i==0;$('next').disabled=i==D.length-1;
+ for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.c==k);
+ const avg=c=>{const v=e.rows.map(r=>r[c]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b)/v.length:null};
+ $('sum').textContent='9종목 평균 · d '+fmt(avg(1))+'% · d+1 '+fmt(avg(4))+(e.d1?'% ('+iso(e.d1)+')':'')+' · d+2 '+fmt(avg(5))+(e.d2?'% ('+iso(e.d2)+')':'');
+ const vals=e.rows.map(r=>r[k]).filter(x=>x!=null),max=Math.max(1,...vals.map(Math.abs));
+ $('chart').innerHTML=vals.length?[...e.rows].sort((a,b)=>b[k]-a[k]).map(r=>{const v=r[k],w=Math.abs(v)/max*50;return `<div class="row"><span>${r[0]}</span><span class="track"><b></b><i style="width:${w}%;${v>=0?'left:50%;background:var(--up)':'right:50%;background:var(--dn)'}"></i></span><span class="${cls(v)}">${fmt(v)}%</span></div>`}).join(''):'<p class="s">아직 거래일이 오지 않았습니다.</p>';
+ $('tbl').innerHTML='<tr><th>종목</th><th>d</th><th>+1시초</th><th>+1고가</th><th>+1종가</th><th>+2종가</th><th>대금</th></tr>'+e.rows.map(r=>'<tr><td>'+r[0]+'</td>'+[1,2,3,4,5].map(c=>`<td class="${cls(r[c])}">${fmt(r[c])}</td>`).join('')+'<td>'+r[6].toLocaleString()+'</td></tr>').join('');
+ try{history.replaceState(null,'','#d-'+e.d)}catch(x){}
+}
+$('date').onchange=ev=>{i=+ev.target.value;draw()};
+$('prev').onclick=()=>{i--;draw()};$('next').onclick=()=>{i++;draw()};
+const h=D.findIndex(e=>'#d-'+e.d===location.hash);if(h>=0)i=h;
+const lead=(r,c)=>r.reduce((a,b)=>b[c]>a[c]?b:a);
+$('gap').innerHTML='<tr><th>날짜</th><th>당일 1등 (당일→갭)</th><th>갭 1등 (갭)</th><th>결과</th></tr>'+D.filter(e=>e.d1).reverse().map(e=>{const a=lead(e.rows,1),b=lead(e.rows,2);return `<tr><td>${iso(e.d).slice(2)}</td><td>${a[0]}<br>${fmt(a[1])}→${fmt(a[2])}</td><td>${b[0]}<br>${fmt(b[2])}</td><td class="${a===b?'up':''}">${a===b?'같음':'다름'}</td></tr>`}).join('');
+D[D.length-1].rows.forEach(r=>$('stock').add(new Option(r[0],r[0])));
+function drawStock(){
+ const n=$('stock').value;$('stcard').hidden=!n;if(!n){$('stsum').textContent='';return}
+ let L=D.map(e=>({e,r:e.rows.find(r=>r[0]===n)}));if($('only').checked)L=L.filter(x=>x.r[1]>=7);
+ const past=L.filter(x=>x.e.d1),med=c=>{const v=past.map(x=>x.r[c]).sort((a,b)=>a-b),m=v.length>>1;return v.length?(v.length%2?v[m]:(v[m-1]+v[m])/2):null},up=c=>past.filter(x=>x.r[c]>0).length;
+ $('stsum').innerHTML=past.length?`<b>${n}</b> · 과거 ${past.length}번 중간값<br>`+[['+1 시초',2],['+1 고가',3],['+1 종가',4],['+2 종가',5]].map(([t,c])=>`${t} <span class="${cls(med(c))}">${fmt(med(c))}%</span> (상승 ${up(c)}번)`).join('<br>'):'해당하는 과거 날짜가 없습니다.';
+ $('sttbl').innerHTML='<tr><th>날짜</th><th>d</th><th>+1시초</th><th>+1고가</th><th>+1종가</th><th>+2종가</th><th>대금</th></tr>'+[...L].reverse().map(({e,r})=>'<tr><td>'+iso(e.d).slice(2)+'</td>'+[1,2,3,4,5].map(c=>`<td class="${cls(r[c])}">${fmt(r[c])}</td>`).join('')+'<td>'+r[6].toLocaleString()+'</td></tr>').join('');
+}
+$('stock').onchange=$('only').onchange=drawStock;
+draw();
+</script><style>
+:root{--bg:#12102a;--card:#1d1a3e;--ink:#f4f1ff;--sub:#b3acd9;--line:#6c63b5;--up:#ff5c6c;--dn:#4fd8ff;--coin:#ffd23f;color-scheme:dark}
+body{background:var(--bg) linear-gradient(transparent 50%,rgba(255,255,255,.025) 50%) 0 0/100% 4px;font-family:Galmuri11,monospace;word-break:keep-all}
+h1{color:var(--coin);text-shadow:3px 3px 0 #b3264a}h2{color:var(--dn)}h2::before{content:"▶ ";color:var(--coin)}
+.card{border:3px solid var(--ink);border-radius:0;box-shadow:5px 5px 0 #000}
+#pick select,#pick button,#tabs button{border:3px solid var(--ink)!important;border-radius:0!important;box-shadow:3px 3px 0 #000;font-family:inherit!important}
+#pick button:active,#tabs button:active{transform:translate(3px,3px);box-shadow:none}
+#tabs button[aria-pressed=true]{background:var(--coin)!important;color:#12102a!important}
+.track i{border-radius:0!important;-webkit-mask:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 9px)}
+.tip strong{color:var(--coin)}
+#gov{margin:16px 0 0;padding:14px;border:3px solid var(--coin);box-shadow:5px 5px 0 #000;background:#2a2057}
+#gov b{display:block;font-size:18px;line-height:1.55;font-weight:700}#gov span{display:block;margin-top:8px;font-size:12px;color:var(--sub)}
+#gov em{font-style:normal;color:var(--coin)}
+</style>
+<style>table{font-size:11px}th,td{padding:7px 2px}td:first-child{word-break:break-all}.wrap{padding:8px 6px}#pick select{padding:9px 4px}#pick button{padding:8px 10px}</style></main></body></html>
