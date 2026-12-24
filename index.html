@@ -114,6 +114,7 @@ button{font:inherit;color:inherit}
   var menu=$('menu'),frame=$('frame'),cur=$('cur'),openA=$('open'),empty=$('empty'),
       btn=$('menubtn'),scrim=$('scrim'),rngEl=$('rng'),yearEl=$('year');
   var pages=[],years=[],state={y:0,r:'all'},openM={},lastKey='';
+  var BUILD=Date.now(); // 페이지를 열 때마다 새로 받아와서 예전 캐시가 남지 않게 함
 
   var RANGES=[
     {k:'all',l:'전체',a:1,b:12,w2:1},
@@ -216,9 +217,9 @@ button{font:inherit;color:inherit}
     // 현재 글이 선택한 기간 밖이면 그 글의 연도·전체로 이동
     if(!inRange(p,state.y,state.r)){state.y=p._y;state.r='all';lastKey=''}
     cur.textContent=p.title;document.title=p.title+' · Odds Note';
-    openA.href=p.file;openA.hidden=false;
+    openA.href=p.file+'?v='+BUILD;openA.hidden=false;
     empty.hidden=true;frame.hidden=false;
-    if(frame.getAttribute('data-id')!==p.id){frame.setAttribute('data-id',p.id);frame.src=p.file}
+    if(frame.getAttribute('data-id')!==p.id){frame.setAttribute('data-id',p.id);frame.src=p.file+'?v='+BUILD}
     var i=pages.indexOf(p);
     $('newer').disabled=i<=0;$('older').disabled=i>=pages.length-1;
     drawAll();
