@@ -5,7 +5,7 @@
 ## 구조
 
 - `index.html` — 왼쪽 메뉴 + 본문(iframe). 메뉴 목록은 `pages.json`에서 읽어요. 수정할 일이 거의 없어요.
-- `pages.json` — 메뉴 항목 목록 (`id`, `group`, `title`, `date`, `file`).
+- `pages.json` — 메뉴 항목 목록 (`id`, `group`, `title`, `date`, `file`, 선택 `series`).
 - `pages/` — 주제별 단독 HTML 페이지.
 - `fonts/` — 픽셀 폰트 Galmuri (SIL OFL 1.1). 모든 페이지가 `fonts/galmuri.css`를 씁니다.
 
@@ -15,6 +15,7 @@
 - 목록은 선택한 시기의 글을 최신순으로, 월별 접이식 묶음으로 보여줘요 (글이 40개를 넘으면 최신 달과 지금 보는 글의 달만 펼침).
 - 주소 `#id`로 글을 공유할 수 있어요. 예: `/#rare-earth`
 - 상단 ◀ ▶ 버튼은 더 오래된 / 더 최근 글로 이동해요.
+- 같은 `series` 값을 가진 글(예: `"series": "LG CNS"`)은 같은 달 안에서 ■ 묶음 아래로 모여요. 묶음은 접고 펼 수 있어요.
 
 ## 새 주제 추가
 

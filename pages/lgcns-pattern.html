@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LG CNS 패턴 변화와 현재 위치</title>
+<meta name="claude:search" content="LG CNS(064400)의 과거 급등(2025년 6월, 2026년 5~6월)과 2026년 11~12월 상승의 장대양봉→매물소화 리듬 비교, 이동평균·되돌림·매물대로 본 현재 위치, 양자보안·GPU·피지컬 AI 모멘텀, 외국인·기관 수급, 다음에 볼 신호를 정리한 레트로 8비트 스타일 분석 노트.">
+<link rel="stylesheet" href="../fonts/galmuri.css">
+<style>
+:root{color-scheme:dark;--bg:#12102a;--card:#1d1a3e;--card2:#2a2057;--ink:#f4f1ff;--sub:#b3acd9;--line:#6c63b5;--dim:#3a3470;--up:#ff5c6c;--dn:#4fd8ff;--coin:#ffd23f;--pink:#b3264a;--ok:#5cf29a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) linear-gradient(transparent 50%,rgba(255,255,255,.025) 50%) 0 0/100% 4px;color:var(--ink);font:14px/1.6 Galmuri11,"Apple SD Gothic Neo","Malgun Gothic",monospace;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip;-webkit-font-smoothing:none}
+.wrap{max-width:980px;margin:0 auto;padding:16px 14px 40px;display:flex;flex-direction:column;gap:18px}
+.hud{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;background:var(--coin);color:#12102a;padding:8px 12px;border:3px solid var(--ink);box-shadow:5px 5px 0 #000;font-weight:700}
+.hud b{font-size:16px}.hud span{font-size:12px}.hud .r{margin-left:auto}
+.tick{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--sub);padding:0 2px}
+.tick i{font-style:normal;color:var(--coin)}
+.fk{display:flex;flex-wrap:wrap;gap:8px}
+.fk a{flex:1 1 110px;text-align:center;color:var(--ink);text-decoration:none;font-size:12.5px;padding:7px 4px;background:var(--card);border:3px solid var(--ink);box-shadow:3px 3px 0 #000}
+.fk a:hover,.fk a:focus-visible{background:var(--coin);color:#12102a;outline:none}
+.fk a:active{transform:translate(3px,3px);box-shadow:none}
+.stage{background:var(--card);border:3px solid var(--ink);box-shadow:5px 5px 0 #000}
+.ph{display:flex;justify-content:space-between;gap:8px;background:var(--card2);border-bottom:3px solid var(--ink);padding:6px 10px;font-weight:700;color:var(--dn);font-size:13px}
+.ph::before{content:"▶ ";color:var(--coin)}.ph span:first-child{flex:1}.ph span:last-child{color:var(--coin)}
+.ph::before{flex:none}
+.pb{padding:12px}
+h1{font-size:clamp(22px,4vw,32px);line-height:1.3;margin:2px 0 8px;font-weight:700;color:var(--coin);text-shadow:3px 3px 0 var(--pink)}
+.lead{margin:0;color:var(--ink);max-width:70ch;font-size:14.5px}
+.up{color:var(--up)}.dn{color:var(--dn)}.y{color:var(--coin)}.a{color:var(--coin)}.m{color:var(--sub)}
+.seg{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.seg>span{font-size:12px;color:var(--sub)}
+.seg button{font:inherit;font-size:13px;background:var(--card);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 #000;padding:5px 12px;cursor:pointer;min-height:36px}
+.seg button:active{transform:translate(3px,3px);box-shadow:none}
+.seg button[aria-pressed=true]{background:var(--coin);color:#12102a}
+.seg button:focus-visible{outline:2px dashed var(--coin);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.kpi{background:var(--bg);border:3px solid var(--line);padding:8px 10px}
+.kpi .l{color:var(--sub);font-size:12px}.kpi .v{font-size:24px;font-weight:700;line-height:1.3;margin:2px 0}.kpi .s{color:var(--sub);font-size:11.5px}
+svg{display:block;width:100%}
+svg text{font-family:Galmuri11,monospace;font-size:11px;fill:var(--sub)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--sub);margin-top:8px}
+.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{color:var(--coin);font-weight:700;text-align:right;padding:6px 7px;border-bottom:3px solid var(--line);white-space:nowrap}
+td{padding:5px 7px;border-bottom:2px solid var(--dim);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+.bars{display:flex;flex-direction:column;gap:8px}
+.br{display:grid;grid-template-columns:9em minmax(0,1fr) 7.5em;gap:8px;align-items:center;font-size:12.5px}
+.bt{height:14px;background:var(--bg);position:relative;border:2px solid var(--dim)}
+.bt span{position:absolute;top:0;bottom:0;-webkit-mask:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 9px);mask:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 9px)}
+.zero{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--line)}
+.ins{display:grid;border-top:3px solid var(--ink)}
+.in{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:12px;padding:12px;border-bottom:2px dashed var(--dim)}
+.in:last-child{border-bottom:0}
+.in .n{background:var(--coin);color:#12102a;font-weight:700;text-align:center;height:2.2em;line-height:2.2em;border:3px solid var(--ink);box-shadow:3px 3px 0 #000}
+.in h3{margin:0 0 4px;font-size:15px;color:var(--coin)}
+.in p{margin:0;color:var(--ink);font-size:13.5px;max-width:78ch}
+.tag{display:inline-block;border:2px solid var(--sub);color:var(--sub);padding:0 6px;font-size:11px}
+.tag.up{border-color:var(--up);color:var(--up)}.tag.dn{border-color:var(--dn);color:var(--dn)}.tag.y{border-color:var(--coin);color:var(--coin)}
+.note{color:var(--sub);font-size:12px;margin:0}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.box{background:var(--bg);border:3px solid var(--line);padding:10px}
+.box .big{font-size:28px;font-weight:700;line-height:1.3}
+.box .lab{font-size:12px;color:var(--coin)}
+.boss{grid-column:1/-1;border-color:var(--coin);background:var(--card2)}
+.status{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:12px;color:var(--sub);border-top:3px solid var(--line);padding-top:10px}
+.kvs{display:grid;gap:8px;font-size:13px;max-width:90ch}
+.kvs b{color:var(--coin);font-weight:700}
+table.tw td{white-space:normal;text-align:left;min-width:5.5em}table.tw th{text-align:left}table.tw td:first-child{white-space:nowrap}
+.hud a,.note a{color:inherit}
+@media(max-width:600px){.br{grid-template-columns:7.2em minmax(0,1fr) 6.4em}.kpi .v{font-size:21px}.box .big{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hud"><b>★ LG CNS · 064400</b><span>패턴 변화와 현재 위치</span><span class="r">2026-12-24 장마감 기준 · 12/26 작성</span></div>
+<div class="tick">
+<span><i>종가</i> 104,800 <span class="up">▲7.05%</span></span>
+<span><i>이번 상승</i> 60,500 → 105,700 <span class="up">+74.7%</span> (23거래일)</span>
+<span><i>첫 매물대</i> 105,500~106,500</span>
+<span><i>다음 거래일</i> 12/28(월)</span>
+</div>
+<nav class="fk" aria-label="섹션">
+<a href="#pattern">1 패턴 변화</a><a href="#tech">2 기술적 위치</a><a href="#momentum">3 모멘텀</a><a href="#flow">4 수급</a><a href="#next">5 다음 신호</a><a href="#method">6 자료</a>
+</nav>
+<section class="stage" id="pattern">
+<div class="ph"><span>1) 패턴 변화 · 장대양봉 → 매물소화 리듬</span><span>STAGE 1</span></div>
+<div class="pb">
+<h1>몰아치던 급등이 이번엔 쉬면서 올라가는 계단이 됐어요</h1>
+<p class="lead">이번 상승(11/23 저점 60,500 → 12/24 고가 105,700, 23거래일 <span class="up">+74.7%</span>)은 지난 두 번의 급등(2025년 6월, 2026년 5~6월)과 모양이 달라요. 그때는 장대양봉이 하루 이틀 간격으로 붙고 거래대금이 갈수록 커졌고, 이번엔 장대양봉 사이에 <b class="a">3~9일 소화</b>를 두고 계단식으로 올라왔어요.</p>
+</div>
+<div class="ins">
+<div class="in"><div class="n">1</div><div><h3>소화는 갈수록 짧고 얕아졌어요</h3><p>9일 −11.6% → 4일 −3.5%로 줄었고, 매번 직전 장대양봉 시가(75,600, 92,300)를 지켰어요. 반면 장대양봉 날 거래대금은 3,321억 → 2,957억 → 2,637억(추정)으로 줄었어요.</p></div></div>
+<div class="in"><div class="n">2</div><div><h3>정배열 위 첫 매물대에 닿아 있어요</h3><p>5·10·20·60·120·240일선 정배열(12/9부터)이고, 12/24 종가 104,800은 6월 급락 이후 최고 종가예요. 다만 6월 고점~7월 저점 하락폭의 50% 되돌림(105,500)과 6/8 종가(106,500) 바로 아래예요.</p></div></div>
+<div class="in"><div class="n">3</div><div><h3>재료가 바뀌며 이어졌어요</h3><p>양자내성암호·보안(12/3) → 서비스형 GPU·데이터센터(12/9 목표가 상향) → 피지컬 AI·로봇(12/21 가트너, CES 2027). 로봇·피지컬 AI 테마 전체(현대오토에버·현대차그룹주·로봇 ETF)가 같이 강해서 LG CNS 혼자 움직인 흐름은 아니에요.</p></div></div>
+<div class="in"><div class="n">4</div><div><h3>외국인·기관이 같이 샀고 대주주 매물은 없어요</h3><p>12/18~24 5거래일 외국인 순매수 883억원으로 코스피 외국인 순매수 1위였어요. 대주주 맥쿼리 지분은 2026년 1월에 전량 정리돼 2025년 같은 블록딜 오버행이 없어요.</p></div></div>
+</div>
+<div class="pb" style="border-top:3px solid var(--ink)">
+<div class="a" style="font-size:12px;margin-bottom:8px">네 번의 상승 파동 비교</div>
+<div class="scroll"><table class="tw"><thead><tr><th>파동</th><th>저점 → 고점</th><th>상승률</th><th>걸린 거래일</th><th>장대양봉</th><th>끝난 모습</th></tr></thead><tbody>
+<tr><td>A. 2025년 6월</td><td>49,600(6/2) → 100,800(6/23)</td><td class="up">+103%</td><td>13일</td><td>8거래일 동안 6번</td><td>고점 뒤 68거래일 동안 <span class="dn">−36.3%</span></td></tr>
+<tr><td>B. 2025년 12월~2026년 2월</td><td>55,900(11/24) → 78,300(2/27)</td><td class="up">+40%</td><td>63일</td><td>4번(12/4·12/5, 1/15, 1/23)</td><td>1/27 맥쿼리 블록딜 뒤 정점, 21거래일 <span class="dn">−29.2%</span></td></tr>
+<tr><td>C. 2026년 5~6월</td><td>64,600(4/30) → 153,300(6/2)</td><td class="up">+137%</td><td>20일</td><td>5번, 마지막 두 번 +29.9%·+26.3%</td><td>40거래일 동안 <span class="dn">−62.4%</span></td></tr>
+<tr><td class="y">D. 지금(2026년 11~12월)</td><td>60,500(11/23) → 105,700(12/24)</td><td class="up">+74.7%</td><td>23일</td><td>5번(11/24, 11/27, 12/3, 12/17, 12/24)</td><td class="y">진행 중</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:8px">장대양봉은 전일 대비 +6.5% 이상, 거래대금은 (고가+저가+종가)/3 × 거래량으로 추정한 값이에요(실제 거래대금과 방향은 같고 금액은 조금 달라요).</p>
+</div>
+<div class="pb kvs" style="border-top:2px dashed var(--dim)">
+<div class="a" style="font-size:12px">파동별 리듬</div>
+<div><b>A(2025년 6월)</b> 6/12 +12.0%, 6/13 +8.3%, 6/16 +11.3%, 6/18 +6.5%, 6/20 +9.3%, 6/23 +8.9%. 소화는 하루짜리뿐이었고 20일선 이격도가 57.4%까지 벌어졌어요. 6/25 −11.9%, 6/26 −8.2%, 6/30 −11.1%로 무너졌어요.</div>
+<div><b>B(2025년 12월~2026년 1월)</b> 12/4·12/5 연속 장대양봉 뒤 25거래일 소화가 −11.6%까지 깊어지며 양봉 시가(59,000)를 깼어요. 1/15 +10.2% 뒤 5일 소화(−1.2%), 1/23 +8.4%로 다시 올랐지만, 1/27 맥쿼리의 800만주 블록딜(주당 66,800원) 뒤 힘이 빠졌어요.</div>
+<div><b>C(2026년 5~6월)</b> 5/14 +17.1%(거래대금 7,976억, 20일 평균 14배) 뒤 4일 소화가 −19.9%까지 깊었어요. 이후 5/21 +12.6%, 5/27 +14.1%, 5/29 +29.9%, 6/1 +26.3%로 간격은 좁아지고 상승폭과 거래대금(9,196억 → 15,745억)은 커졌어요. 엔비디아 젠슨 황 방한·LG 회동 기대가 겹친 클라이맥스였고, 6/1 20일선 이격도는 75.3%였어요.</div>
+<div><b>D(지금)</b> 11/24 <span class="up">+6.6%</span> → 2일 소화 → 11/27 <span class="up">+9.1%</span> → 3일 소화 → 12/3 <span class="up">+20.6%</span> → 9일 소화(저점 12/8 80,300, <span class="dn">−11.6%</span>) → 12/17 <span class="up">+6.7%</span> → 4일 소화(저점 12/22 95,100, <span class="dn">−3.5%</span>) → 12/24 <span class="up">+7.0%</span></div>
+</div>
+<div class="pb grid2" style="border-top:2px dashed var(--dim)">
+<div><div class="a" style="font-size:12px;margin-bottom:8px">소화 깊이 · 직전 장대양봉 종가 대비 저점</div><div class="bars">
+<div class="br"><span>C 5/14 뒤 <span class="m">4일</span></span><div class="bt"><span style="left:0;width:99.5%;background:var(--dn)"></span></div><span class="dn" style="text-align:right">−19.9%</span></div>
+<div class="br"><span>D 12/3 뒤 <span class="m">9일</span></span><div class="bt"><span style="left:0;width:58%;background:var(--dn)"></span></div><span class="dn" style="text-align:right">−11.6%</span></div>
+<div class="br"><span>D 12/17 뒤 <span class="m">4일</span></span><div class="bt"><span style="left:0;width:17.5%;background:var(--dn)"></span></div><span class="dn" style="text-align:right">−3.5%</span></div>
+</div></div>
+<div><div class="a" style="font-size:12px;margin-bottom:8px">20일선 이격도 · 과열 정도</div><div class="bars">
+<div class="br"><span>C 6/1</span><div class="bt"><span style="left:0;width:94%;background:var(--up)"></span></div><span class="up" style="text-align:right">75.3%</span></div>
+<div class="br"><span>A 2025년 6월</span><div class="bt"><span style="left:0;width:72%;background:var(--up)"></span></div><span class="up" style="text-align:right">57.4%</span></div>
+<div class="br"><span>D 12/3</span><div class="bt"><span style="left:0;width:27%;background:var(--coin)"></span></div><span class="y" style="text-align:right">21.7%</span></div>
+<div class="br"><span>D 12/17</span><div class="bt"><span style="left:0;width:25.4%;background:var(--coin)"></span></div><span class="y" style="text-align:right">20.3%</span></div>
+<div class="br"><span>D 12/24</span><div class="bt"><span style="left:0;width:20.4%;background:var(--coin)"></span></div><span class="y" style="text-align:right">16.3%</span></div>
+</div></div>
+</div>
+<div class="pb kvs" style="border-top:2px dashed var(--dim)">
+<div class="a" style="font-size:12px">이번에 달라진 점</div>
+<div><b>간격</b> A·C는 장대양봉이 1~2거래일 간격으로 붙었는데, 이번엔 2·3·9·4거래일 간격이에요. 매번 쉬고 올라가요.</div>
+<div><b>상승폭</b> C는 장대양봉이 갈수록 커졌고(+12.6% → +14.1% → +29.9% → +26.3%), 이번엔 12/3 +20.6% 뒤 +6.7%, +7.0%로 작아졌어요.</div>
+<div><b>소화 깊이</b> C는 첫 양봉 뒤 −19.9%로 양봉 시가를 깼고, 이번엔 −11.6% → −3.5%로 얕아지며 매번 양봉 시가(75,600, 92,300)를 지켰어요.</div>
+<div><b>거래대금</b> C는 장대양봉 날 거래대금이 커지는 쪽이었고, 이번엔 3,321억(12/3) → 2,957억(12/17) → 2,637억(12/24)으로 줄었어요. 소화 막바지 12/22·12/23은 961억·939억으로 거래가 말랐어요. 상승 구간 최대 거래대금은 차익실현이 나온 12/4(약 5,229억, −6.4%)였어요.</div>
+<div><b>과열 정도</b> 20일선 이격도는 12/3 21.7% → 12/17 20.3% → 12/24 16.3%로 오히려 줄었어요. A의 57.4%, C의 75.3%와 비교하면 훨씬 덜 달아올랐어요.</div>
+<div><b>대주주 매물</b> 2025년 리듬은 맥쿼리 블록딜(2025년 8월 5.57%, 11월 7.0%, 2026년 1월 8.3% 전량)이 끊었어요. 2025년 11/5 −11.5%(거래대금 20일 평균 5.2배)가 같은 달 블록딜 시기에 나왔는데, 같은 날인지는 확인하지 못했어요. 지금은 이 오버행이 없어요.</div>
+<div class="box boss"><div class="lab">정리</div>과거 두 번은 '짧고 세게 몰아친 뒤 무너진' 패턴이고, 이번은 '쉬면서 계단을 밟는' 패턴이에요. 12/24 퀀트 분석(<a href="../#lgcns-bull" target="_top" class="a">LG CNS 장대양봉 이후 흐름</a>)의 '20일 저점 대비 +30% 넘는 위치의 장대양봉은 7번 모두 20일 뒤 마이너스'는 그 7번이 모두 A·C 같은 몰아치기 구간에서 나왔다는 점에서 지금과 다르게 봐야 해요.</div>
+</div>
+</section>
+
+<section class="stage" id="tech">
+<div class="ph"><span>2) 기술적 위치 · 12/24 종가 104,800</span><span>STAGE 2</span></div>
+<div class="pb grid2">
+<div><div class="a" style="font-size:12px;margin-bottom:8px">이동평균선</div>
+<div class="scroll"><table><thead><tr><th>이평선</th><th>값</th><th>종가와의 거리</th></tr></thead><tbody>
+<tr><td>5일</td><td>99,360</td><td class="up">+5.5%</td></tr>
+<tr><td>10일</td><td>96,520</td><td class="up">+8.6%</td></tr>
+<tr><td>20일</td><td>90,125</td><td class="up">+16.3%</td></tr>
+<tr><td>60일</td><td>78,047</td><td class="up">+34.3%</td></tr>
+<tr><td>120일</td><td>74,407</td><td class="up">+40.8%</td></tr>
+<tr><td>240일</td><td>73,918</td><td class="up">+41.8%</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:8px">12/9부터 5 &gt; 20 &gt; 60 &gt; 120 &gt; 240일선 완전 정배열이에요. 120·240일선이 7만4천원 근처에서 거의 평평하게 모여 있어서, 이번 상승은 긴 이평선 위로 처음 제대로 올라선 흐름이에요.</p></div>
+<div class="kvs">
+<div class="a" style="font-size:12px">고점 대비 위치</div>
+<div><b>최고가</b> 상장 후 최고가 153,300(2026-06-02 장중), 최고 종가 143,700(6/1). 지금은 최고가 대비 <span class="dn">−31.6%</span>예요.</div>
+<div><b>되돌림</b> 6월 고점에서 7/30 저점 57,700까지 −62.4% 빠진 폭의 49%를 되찾았어요. 기준선은 38.2% 94,200, 50% 105,500, 61.8% 116,800이에요. 12/24 고가 105,700이 50% 선에 정확히 닿았어요.</div>
+<div><b>최고 종가</b> 12/24 종가는 6월 급락 중 반등 고점(6/10 103,100, 6/15 104,000)과 12/21 고가 103,000을 넘었어요. 6/23 이후 최고 종가예요.</div>
+<div class="a" style="font-size:12px;margin-top:4px">박스</div>
+<div><b>1차</b> 8~11월은 60,500~84,000 박스였고, 12/3 +20.6%로 위로 벗어났어요.</div>
+<div><b>2차</b> 12/4~12/23은 80,300~103,000(종가 기준 85,000~98,500) 박스였고, 12/24에 상단을 종가로 넘었어요.</div>
+</div>
+</div>
+<div class="pb" style="border-top:2px dashed var(--dim)">
+<div class="a" style="font-size:12px;margin-bottom:8px">위쪽 매물대와 아래쪽 지지선</div>
+<div class="scroll"><table class="tw"><thead><tr><th>구분</th><th>가격</th><th>근거</th></tr></thead><tbody>
+<tr><td class="up">저항 3</td><td>126,400</td><td>6/4 종가(거래대금 약 4,187억)</td></tr>
+<tr><td class="up">저항 2</td><td>113,800~117,500</td><td>5/29 종가, 6/5 종가, 61.8% 되돌림 116,800</td></tr>
+<tr><td class="up">저항 1</td><td>105,500~106,500</td><td>50% 되돌림, 6/8 종가(거래대금 약 2,705억)</td></tr>
+<tr><td class="y">현재</td><td class="y">104,800</td><td>12/24 종가</td></tr>
+<tr><td class="dn">지지 1</td><td>95,100~96,300</td><td>12/24 시가, 12/17~23 소화 구간 저점</td></tr>
+<tr><td class="dn">지지 2</td><td>90,100~92,300</td><td>20일선, 12/3 종가 90,800, 12/17 시가 92,300</td></tr>
+<tr><td class="dn">지지 3</td><td>80,300</td><td>12/8 소화 저점</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:8px">6/4~6/9 하락 구간은 하루 2,700억~4,200억이 거래되며 10만원대에서 손바뀜이 많았던 자리라, 105,000 위부터는 그때 산 물량이 본전 근처에서 나올 수 있는 구간이에요.</p>
+</div>
+</section>
+
+<section class="stage" id="momentum">
+<div class="ph"><span>3) 기대감을 살리는 모멘텀</span><span>STAGE 3</span></div>
+<div class="pb kvs">
+<div class="a" style="font-size:12px">날짜별 재료</div>
+<div><b>11/2 <span class="up">+8.0%</span></b> 인도네시아 자카르타 30MW AI 데이터센터 완공 발표. 국내 IT 기업의 첫 해외 고객용 AI 데이터센터 구축이라고 보도됐어요(Investing.com 한국어판, 11/2).</div>
+<div><b>11/23 <span class="dn">−13.9%</span></b> 이번 파동의 출발점이 된 급락. 특정 악재는 보도되지 않았어요(잡포스트, 11/23).</div>
+<div><b>12/3 <span class="up">+20.6%</span></b> 양자컴퓨팅 관련주 매수세, 금융권 차세대 시스템 교체 기대, AX 수요, 내년 두 자릿수 이익 성장 전망이 이유로 꼽혔어요(한국경제, 12/4). 같은 시기 미국 기술기업들이 양자내성암호(PQC) 도입을 촉구하는 공동성명을 냈고, 국내 PQC·양자 관련주가 12/4 상한가를 갔어요(뉴스핌, 12/4).</div>
+<div><b>12/6~12/10</b> 일부 LG 계열사 클라우드 PC 환경에서 침해 의심 정황이 공지된 뒤, 대신증권이 보안 인프라 투자 수혜를 근거로 목표가를 92,000 → 110,000원으로 올렸어요(파이낸셜뉴스, 12/10). 한화투자증권도 100,000 → 110,000원으로 올렸는데, 약 3,800억원 규모 엔비디아 베라 루빈 기반 AI 팩토리(서비스형 GPU, 2027년 하반기 매출, 연 1,500억원 추정)와 2027년 상반기 데이터센터 운영 용량 440MW 이상을 근거로 들었어요(파이낸셜뉴스, 12/9).</div>
+<div><b>12/7</b> LG경영개발원과 2,349억원 규모 AI 모델 학습 인프라 계약(2029년 9월까지)(자본시장뉴스, 12/24).</div>
+<div><b>12/21</b> 가트너 피지컬 AI 서비스 보고서에 국내 기업으로 유일하게 이름이 올랐어요(뉴스핌, 12/21).</div>
+<div><b>12/24 <span class="up">+7.0%</span></b> 1월 5일(현지) CES 2027에서 LG전자가 이족보행 로봇을 공개할 예정이고, LG CNS의 로봇 학습·운영 플랫폼 '피지컬웍스'가 연결고리로 거론됐어요(자본시장뉴스, 12/24).</div>
+</div>
+<div class="pb kvs" style="border-top:2px dashed var(--dim)">
+<div class="a" style="font-size:12px">테마 전체로 본 흐름</div>
+<div><b>로봇·피지컬 AI 대장주</b> 11/23 대비 12/24 현대오토에버 <span class="up">+79.2%</span>(12/24 하루 +9.17%), 현대모비스 <span class="up">+46.9%</span>, 현대차 <span class="up">+31.9%</span>, 기아 <span class="up">+29.1%</span>(한국경제TV, 12/25). 같은 기간 LG CNS는 61,800 → 104,800으로 <span class="up">+69.6%</span>라 대장주와 비슷한 탄력이에요.</div>
+<div><b>로봇 ETF 한 달 수익률(12/24 기준)</b> RISE 현대차고정피지컬AI +23.36%(LG CNS 비중 6.51%), RISE AI&amp;로봇 +19.03%, ACE K휴머노이드로봇산업TOP2+ +15.30%, TIGER 코리아휴머노이드로봇산업 +15.06%(LG CNS 비중 8.56%), KODEX 로봇액티브 +13.12%(한국경제, 12/25). LG CNS는 ETF 수급도 받는 자리예요.</div>
+<div><b>IT서비스 동종</b> 삼성에스디에스도 12/24 305,500원(+5.3% 안팎)으로 30만원을 회복했어요(중앙이코노미뉴스, 12/26).</div>
+<div><b>12/24 그룹주</b> 현대차 +3.16%, 기아 +1.46%, LG +1.41%(자본시장뉴스, 12/24).</div>
+<div class="box boss"><div class="lab">체크</div>재료가 세 번 바뀌며 이어졌다는 건 기대감이 넓다는 뜻이기도 하지만, 지금 가장 직접적인 재료는 CES라는 날짜가 정해진 이벤트예요. 1/5 전후로 '재료 확인 후 차익실현'이 나올 수 있는 구조라는 점은 함께 봐야 해요.</div>
+</div>
+</section>
+
+<section class="stage" id="flow">
+<div class="ph"><span>4) 수급 · 외국인·기관</span><span>STAGE 4</span></div>
+<div class="scroll"><table class="tw"><thead><tr><th>날짜</th><th>외국인</th><th>기관</th><th>출처</th></tr></thead><tbody>
+<tr><td>12/3</td><td class="up">+449억</td><td class="up">+286억</td><td>비건뉴스(한국거래소 집계)</td></tr>
+<tr><td>12/4</td><td colspan="2">차익실현 매물 출회로 보도, 투자자별 수치 못 찾음</td><td>중앙이코노미뉴스</td></tr>
+<tr><td>12/16</td><td class="up">+30억</td><td class="up">+63.7억</td><td>비건뉴스</td></tr>
+<tr><td>12/17</td><td class="up">+224.9억</td><td class="up">+171.2억</td><td>비건뉴스</td></tr>
+<tr><td>12/21 오전</td><td>—</td><td>6거래일 연속 순매수(누적 약 70.65만주, 잠정)</td><td>뉴스핌</td></tr>
+<tr><td class="y">12/18~24 합계</td><td class="up">+883억(코스피 외국인 순매수 1위)</td><td>—</td><td>토큰포스트</td></tr>
+<tr><td>12/24</td><td colspan="2">3거래일 연속 순매수, 장중 외국인·기관 동시 순매수</td><td>자본시장뉴스, 뉴스핌</td></tr>
+</tbody></table></div>
+<div class="pb kvs">
+<div><b>역행 매수</b> 12/18~24는 외국인이 코스피에서 삼성전자를 7,651억원 순매도하던 주간인데, 그 와중에 LG CNS를 가장 많이 샀어요. 외국인이 코스피 전체를 13거래일 연속 팔던 12/4~12/22 사이에도 LG CNS는 사들인 날이 확인돼요.</div>
+<div><b>장대양봉 날</b> 12/3, 12/17, 12/24 모두 외국인과 기관이 같이 샀다는 기사가 있어요. 개인 순매수 수치는 찾지 못했어요.</div>
+<div><b>공매도</b> 공매도 잔고·거래 비중은 공개 기사에서 찾지 못했어요.</div>
+<div><b>대주주 매도</b> 맥쿼리PE(크리스탈코리아)가 2026-01-27 800만주(8.3%)를 블록딜로 넘기며 잔여 지분을 모두 정리했어요(인베스트조선, 1/28). 2025년 상승 리듬을 끊던 대주주 매물이 지금은 없어요.</div>
+</div>
+</section>
+
+<section class="stage" id="next">
+<div class="ph"><span>5) 정리 · 지금은 리듬상 어디인가</span><span>STAGE 5</span></div>
+<div class="pb">
+<p class="lead">지금은 세 번째 장대양봉(12/24) 직후, 다음 <b class="a">'매물소화' 구간의 입구</b>예요. 이번 사이클의 소화는 갈수록 짧고 얕았고 매번 직전 양봉 시가를 지켰는데, 이번 소화는 50% 되돌림·6/8 종가라는 첫 매물대(105,500~106,500) 바로 밑에서 시작한다는 점이 이전 두 번과 달라요.</p>
+</div>
+<div class="ins">
+<div class="in"><div class="n">▲</div><div><h3>리듬이 이어지는 신호</h3><p>소화가 95,100~96,300 위에서 끝나고 소화 중 거래대금이 1,000억원 아래로 마르면, 지금까지의 '얕은 소화 → 장대양봉' 리듬이 이어지는 것으로 볼 수 있어요.</p></div></div>
+<div class="in"><div class="n">▲</div><div><h3>다음 매물대 시험</h3><p>다음 장대양봉이 106,500을 종가로 넘고 거래대금이 다시 늘면, 113,800~117,500 매물대를 시험하는 단계로 넘어가요.</p></div></div>
+<div class="in"><div class="n">!</div><div><h3>몰아치기로 바뀌는 신호</h3><p>장대양봉 간격이 1~2일로 좁아지고 상승폭과 거래대금이 같이 커지면, 5~6월 같은 몰아치기(클라이맥스)로 바뀌는 신호예요. 과거 두 번은 이 국면 뒤에 −36%, −62%가 나왔어요.</p></div></div>
+<div class="in"><div class="n">!</div><div><h3>경계 신호</h3><p>거래대금이 터지면서 긴 윗꼬리나 −6.5% 장대음봉이 나오면 경계 신호예요. 12/24 퀀트 분석에서 20일 저점 대비 +50% 넘게 오른 뒤 나온 장대음봉 7번은 20거래일 안에 한 번도 회복하지 못했어요(지금 20일 저점 대비 +48%).</p></div></div>
+<div class="in"><div class="n">▼</div><div><h3>리듬이 깨지는 자리</h3><p>92,300(12/17 시가)과 20일선(약 90,000)을 종가로 깨면, 이번 계단식 리듬 자체가 깨진 것으로 봐요.</p></div></div>
+<div class="in"><div class="n">D</div><div><h3>일정</h3><p>12/28(월) 다음 거래일, 1/5(현지) CES 2027. CES 전에 기대감으로 오르고 행사 뒤 식는지, 행사에서 LG CNS 관련 내용이 구체적으로 나오는지가 다음 분기점이에요.</p></div></div>
+</div>
+</section>
+
+<section class="stage" id="method">
+<div class="ph"><span>6) 자료와 한계</span><span>INFO</span></div>
+<div class="pb kvs">
+<div><b>일봉</b> 12/24 퀀트 분석 때 수집한 Investing.com 일별 시세(2025-02-05 ~ 2026-12-24, 463거래일). 거래대금은 추정치예요.</div>
+<div><b>종가 차이</b> 일부 날짜는 언론 보도 종가와 차이가 있어요. 예: 12/3 종가는 이 데이터와 한국경제 기사 모두 90,800(+20.58%)인데, 중앙이코노미뉴스 주간 기사는 93,000원으로 적었어요. 12/14~12/17도 0.1~0.4% 차이가 있어요.</div>
+<div><b>수급</b> 키움 OpenAPI 도구가 이번 작업에 없어 투자자별 일별 순매수 전체 시계열과 공매도는 공개 기사로만 확인했어요. 개인 순매수와 공매도는 확인하지 못했어요.</div>
+<div><b>자료 범위</b> 회사 내부 정보는 쓰지 않았고 공개 자료만 썼어요.</div>
+</div>
+</section>
+
+<p class="note">앞선 글: <a href="../#lgcns-bull" target="_top" class="a">◀ LG CNS 장대양봉 이후 흐름</a> (12/24 · 장대양봉·장대음봉 이후 통계)</p>
+<div class="status"><span>투자 판단 참고용 · 투자 권유 아님</span><span class="a">● DATA 2026-12-24 15:30 KST 마감</span></div>
+</div>
+</body>
+</html>

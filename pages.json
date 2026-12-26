@@ -9,7 +9,8 @@
       "group": "종목 분석",
       "title": "LG CNS 장대양봉 이후 흐름",
       "date": "2026-12-24",
-      "file": "pages/lgcns-bull.html"
+      "file": "pages/lgcns-bull.html",
+      "series": "LG CNS"
     },
     {
       "id": "ces-robot-chain",
@@ -24,6 +25,14 @@
       "title": "희토류 테마 흐름",
       "date": "2026-12-25",
       "file": "pages/rare-earth.html"
+    },
+    {
+      "id": "lgcns-pattern",
+      "group": "종목 분석",
+      "title": "LG CNS 패턴 변화와 현재 위치",
+      "date": "2026-12-26",
+      "file": "pages/lgcns-pattern.html",
+      "series": "LG CNS"
     }
   ]
 }

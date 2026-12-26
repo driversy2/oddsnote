@@ -56,6 +56,12 @@ button{font:inherit;color:inherit}
 .item[aria-current=page]{background:var(--coin);color:#12102a;border-left-color:var(--red)}
 .item[aria-current=page] .dt{color:#3a2f00}
 .item[aria-current=page] .tg{color:#12102a}
+.sh{width:100%;display:flex;align-items:center;gap:6px;background:transparent;border:0;padding:6px 12px 3px;cursor:pointer;text-align:left;font-size:12px;color:var(--coin)}
+.sh:hover{background:var(--card2)}
+.sh .ar{width:1em}
+.sh .n{margin-left:auto;color:var(--sub);font-size:11px}
+.sg{margin:0 0 2px 16px;border-left:2px dashed var(--line)}
+.sg .item{padding-left:10px}
 .none{margin:18px 14px;color:var(--sub);font-size:12px;line-height:1.7}
 
 #menu::-webkit-scrollbar{width:10px}
@@ -113,7 +119,7 @@ button{font:inherit;color:inherit}
   var $=function(id){return document.getElementById(id)};
   var menu=$('menu'),frame=$('frame'),cur=$('cur'),openA=$('open'),empty=$('empty'),
       btn=$('menubtn'),scrim=$('scrim'),rngEl=$('rng'),yearEl=$('year');
-  var pages=[],years=[],state={y:0,r:'all'},openM={},lastKey='';
+  var pages=[],years=[],state={y:0,r:'all'},openM={},openS={},lastKey='';
   var BUILD=Date.now(); // 페이지를 열 때마다 새로 받아와서 예전 캐시가 남지 않게 함
 
   var RANGES=[
@@ -178,7 +184,7 @@ button{font:inherit;color:inherit}
       menu.appendChild(el('div','none','이 시기에는 글이 없어요.\n다른 기간을 골라 보세요.'));
       menu.lastChild.style.whiteSpace='pre-line';return;
     }
-    var lastM=null,wrap=null;
+    var lastM=null,wrap=null,sw={};
     list.forEach(function(p){
       if(p._m!==lastM){
         lastM=p._m;
@@ -197,7 +203,26 @@ button{font:inherit;color:inherit}
       a.appendChild(el('span','dt',(p._m<10?'0':'')+p._m+'.'+(p._d<10?'0':'')+p._d));
       a.appendChild(el('span','tg '+tagCls(t),t));
       a.appendChild(el('span','t',p.title));
-      wrap.appendChild(a);
+      // 같은 series 글은 그 달 안에서 한 묶음으로 보여줌 (묶음은 가장 최근 글 자리에)
+      if(p.series){
+        var sk=p._m+'|'+p.series;
+        if(!sw[sk]){
+          var sn=list.filter(function(x){return x._m===p._m&&x.series===p.series}).length;
+          if(sn>1){
+            if(!(sk in openS))openS[sk]=true;
+            var sh=el('button','sh');sh.type='button';
+            var so=!!openS[sk];
+            sh.setAttribute('aria-expanded',so?'true':'false');
+            sh.appendChild(el('span','ar',so?'▼':'▶'));
+            sh.appendChild(el('span',null,'■ '+p.series));
+            sh.appendChild(el('span','n',sn+'개'));
+            var sg=el('div','sg');sg.hidden=!so;
+            (function(k,hh,ww){hh.onclick=function(){openS[k]=!openS[k];ww.hidden=!openS[k];hh.setAttribute('aria-expanded',openS[k]?'true':'false');hh.firstChild.textContent=openS[k]?'▼':'▶'}})(sk,sh,sg);
+            wrap.appendChild(sh);wrap.appendChild(sg);sw[sk]=sg;
+          }else sw[sk]=wrap;
+        }
+        sw[sk].appendChild(a);
+      }else wrap.appendChild(a);
     });
     mark(true);
   }
@@ -206,7 +231,7 @@ button{font:inherit;color:inherit}
     Array.prototype.forEach.call(menu.querySelectorAll('.item'),function(a){
       if(a.dataset.id===id){a.setAttribute('aria-current','page');act=a}else a.removeAttribute('aria-current');
     });
-    if(act&&scroll){var g=act.parentNode;if(g.hidden){g.hidden=false}try{act.scrollIntoView({block:'nearest'})}catch(e){}}
+    if(act&&scroll){for(var g=act.parentNode;g&&g!==menu;g=g.parentNode){if(g.hidden)g.hidden=false}try{act.scrollIntoView({block:'nearest'})}catch(e){}}
   }
   function drawAll(){drawPeriod();drawList()}
 
