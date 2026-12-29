@@ -42,6 +42,10 @@ button{font:inherit;color:inherit}
 .count{padding:7px 14px;font-size:11.5px;color:var(--sub);border-bottom:2px dashed var(--dim);display:flex;justify-content:space-between;gap:6px}
 .count b{color:var(--coin);font-weight:400}
 
+.view{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:9px 12px 11px;border-bottom:2px dashed var(--dim)}
+.view .pbtn{font-size:12.5px;min-height:34px}
+.view .pbtn[aria-pressed=true]{background:var(--coin);color:#12102a}
+
 #menu{flex:1;overflow-y:auto;padding:4px 0 24px;overscroll-behavior:contain}
 .mh{width:100%;display:flex;align-items:center;gap:6px;background:var(--bg);border:0;border-top:2px solid var(--dim);border-bottom:2px solid var(--dim);padding:5px 12px;margin-top:6px;cursor:pointer;text-align:left;font-size:12px;color:var(--cyan)}
 .mh:first-child{margin-top:0}
@@ -62,6 +66,8 @@ button{font:inherit;color:inherit}
 .sh .n{margin-left:auto;color:var(--sub);font-size:11px}
 .sg{margin:0 0 2px 16px;border-left:2px dashed var(--line)}
 .sg .item{padding-left:10px}
+#menu.grouped .item{grid-template-columns:3.1em minmax(0,1fr)}
+#menu.grouped .tg{display:none}
 .none{margin:18px 14px;color:var(--sub);font-size:12px;line-height:1.7}
 
 #menu::-webkit-scrollbar{width:10px}
@@ -100,6 +106,10 @@ button{font:inherit;color:inherit}
     <div class="rng" id="rng" role="group" aria-label="기간"></div>
   </div>
   <div class="count" id="count"></div>
+  <div class="view" id="view" role="group" aria-label="목록 보기 방식">
+    <button class="pbtn" type="button" data-v="date">날짜순</button>
+    <button class="pbtn" type="button" data-v="group">묶어보기</button>
+  </div>
   <nav id="menu" aria-label="게시물 목록"></nav>
 </aside>
 <div id="scrim"></div>
@@ -122,7 +132,9 @@ button{font:inherit;color:inherit}
   var pages=[],years=[],state={y:0,r:'all'},openM={},openS={},lastKey='';
   var BUILD=Date.now(); // 페이지를 열 때마다 새로 받아와서 예전 캐시가 남지 않게 함
 
-  var SERIES_MIN=4;
+  // 보기 방식: date(날짜순, 기본) / group(종목·테마로 묶고, 같은 series 글 2개 이상은 한 번 더 묶음)
+  var view='date',VKEY='oddsnote-view';
+  try{if(localStorage.getItem(VKEY)==='group')view='group'}catch(e){}
   var RANGES=[
     {k:'all',l:'전체',a:1,b:12,w2:1},
     {k:'H1',l:'상반기',a:1,b:6},
@@ -185,54 +197,66 @@ button{font:inherit;color:inherit}
       menu.appendChild(el('div','none','이 시기에는 글이 없어요.\n다른 기간을 골라 보세요.'));
       menu.lastChild.style.whiteSpace='pre-line';return;
     }
-    var lastM=null,wrap=null,sw={};
+    menu.classList.toggle('grouped',view==='group');
+    if(view==='group')drawGroups(list);else drawMonths(list);
+    mark(true);
+  }
+  function itemOf(p){
+    var t=tagOf(p.group),a=el('a','item');a.href='#'+p.id;a.dataset.id=p.id;
+    a.appendChild(el('span','dt',(p._m<10?'0':'')+p._m+'.'+(p._d<10?'0':'')+p._d));
+    a.appendChild(el('span','tg '+tagCls(t),t));
+    a.appendChild(el('span','t',p.title));
+    return a;
+  }
+  // 접고 펼 수 있는 묶음. store[key]에 열림 상태를 기억
+  function fold(parent,hc,bc,label,n,store,key){
+    if(!(key in store))store[key]=true;
+    var h=el('button',hc),box=el('div',bc),ar=el('span','ar');h.type='button';
+    h.appendChild(ar);h.appendChild(el('span',null,label));h.appendChild(el('span','n',n+'개'));
+    function sync(){box.hidden=!store[key];h.setAttribute('aria-expanded',store[key]?'true':'false');ar.textContent=store[key]?'▼':'▶'}
+    box._open=function(){store[key]=true;sync()};
+    h.onclick=function(){store[key]=!store[key];sync()};
+    sync();parent.appendChild(h);parent.appendChild(box);
+    return box;
+  }
+  function drawMonths(list){
+    var lastM=null,wrap=null;
     list.forEach(function(p){
       if(p._m!==lastM){
         lastM=p._m;
-        var n=list.filter(function(x){return x._m===p._m}).length;
-        var h=el('button','mh');h.type='button';
-        var isOpen=!!openM[p._m];
-        h.setAttribute('aria-expanded',isOpen?'true':'false');
-        h.appendChild(el('span','ar',isOpen?'▼':'▶'));
-        h.appendChild(el('span',null,state.y+'.'+(p._m<10?'0':'')+p._m));
-        h.appendChild(el('span','n',n+'개'));
-        wrap=el('div','mg');wrap.hidden=!isOpen;
-        (function(m,hh,ww){hh.onclick=function(){openM[m]=!openM[m];ww.hidden=!openM[m];hh.setAttribute('aria-expanded',openM[m]?'true':'false');hh.firstChild.textContent=openM[m]?'▼':'▶'}})(p._m,h,wrap);
-        menu.appendChild(h);menu.appendChild(wrap);
+        if(!(p._m in openM))openM[p._m]=false;
+        wrap=fold(menu,'mh','mg',state.y+'.'+(p._m<10?'0':'')+p._m,list.filter(function(x){return x._m===p._m}).length,openM,p._m);
       }
-      var t=tagOf(p.group),a=el('a','item');a.href='#'+p.id;a.dataset.id=p.id;
-      a.appendChild(el('span','dt',(p._m<10?'0':'')+p._m+'.'+(p._d<10?'0':'')+p._d));
-      a.appendChild(el('span','tg '+tagCls(t),t));
-      a.appendChild(el('span','t',p.title));
-      // 같은 series 글이 한 달에 SERIES_MIN개 이상일 때만 묶음으로 보여줌. 그보다 적으면 날짜순 그대로
-      if(p.series){
-        var sk=p._m+'|'+p.series;
-        if(!sw[sk]){
-          var sn=list.filter(function(x){return x._m===p._m&&x.series===p.series}).length;
-          if(sn>=SERIES_MIN){
-            if(!(sk in openS))openS[sk]=true;
-            var sh=el('button','sh');sh.type='button';
-            var so=!!openS[sk];
-            sh.setAttribute('aria-expanded',so?'true':'false');
-            sh.appendChild(el('span','ar',so?'▼':'▶'));
-            sh.appendChild(el('span',null,'■ '+p.series));
-            sh.appendChild(el('span','n',sn+'개'));
-            var sg=el('div','sg');sg.hidden=!so;
-            (function(k,hh,ww){hh.onclick=function(){openS[k]=!openS[k];ww.hidden=!openS[k];hh.setAttribute('aria-expanded',openS[k]?'true':'false');hh.firstChild.textContent=openS[k]?'▼':'▶'}})(sk,sh,sg);
-            wrap.appendChild(sh);wrap.appendChild(sg);sw[sk]=sg;
-          }else sw[sk]=wrap;
-        }
-        sw[sk].appendChild(a);
-      }else wrap.appendChild(a);
+      wrap.appendChild(itemOf(p));
     });
-    mark(true);
   }
+  function drawGroups(list){
+    var gs=[];list.forEach(function(p){var g=p.group||'기타';if(gs.indexOf(g)<0)gs.push(g)});
+    gs.forEach(function(g){
+      var ps=list.filter(function(p){return (p.group||'기타')===g}),done={};
+      var box=fold(menu,'mh','mg',g,ps.length,openS,g);
+      ps.forEach(function(p){
+        var same=p.series?ps.filter(function(x){return x.series===p.series}):[];
+        if(same.length<2){box.appendChild(itemOf(p));return}
+        if(done[p.series])return;done[p.series]=true;
+        var sg=fold(box,'sh','sg','■ '+p.series,same.length,openS,g+'|'+p.series);
+        same.forEach(function(x){sg.appendChild(itemOf(x))});
+      });
+    });
+  }
+  function drawView(){
+    Array.prototype.forEach.call($('view').children,function(b){b.setAttribute('aria-pressed',b.dataset.v===view?'true':'false')});
+  }
+  Array.prototype.forEach.call($('view').children,function(b){
+    b.onclick=function(){view=b.dataset.v;try{localStorage.setItem(VKEY,view)}catch(e){}drawView();drawList()};
+  });
+  drawView();
   function mark(scroll){
     var id=curId()||(pages[0]&&pages[0].id),act=null;
     Array.prototype.forEach.call(menu.querySelectorAll('.item'),function(a){
       if(a.dataset.id===id){a.setAttribute('aria-current','page');act=a}else a.removeAttribute('aria-current');
     });
-    if(act&&scroll){for(var g=act.parentNode;g&&g!==menu;g=g.parentNode){if(g.hidden)g.hidden=false}try{act.scrollIntoView({block:'nearest'})}catch(e){}}
+    if(act&&scroll){for(var g=act.parentNode;g&&g!==menu;g=g.parentNode){if(g.hidden&&g._open)g._open()}try{act.scrollIntoView({block:'nearest'})}catch(e){}}
   }
   function drawAll(){drawPeriod();drawList()}
 
