@@ -33,6 +33,13 @@
       "date": "2026-12-26",
       "file": "pages/lgcns-pattern.html",
       "series": "LG CNS"
+    },
+    {
+      "id": "ahnlab-semco",
+      "group": "종목 분석",
+      "title": "안랩은 삼성전기의 어디쯤인가",
+      "date": "2026-12-29",
+      "file": "pages/ahnlab-semco.html"
     }
   ]
 }
