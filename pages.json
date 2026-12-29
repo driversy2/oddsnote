@@ -48,6 +48,13 @@
       "title": "중국 생산정책과 이차전지·리튬·태양광주",
       "date": "2026-12-29",
       "file": "pages/china-policy-battery-solar.html"
+    },
+    {
+      "id": "domestic-renewable-policy",
+      "group": "테마 분석",
+      "title": "국내 신재생 정책 뉴스와 한국 관련주",
+      "date": "2026-12-29",
+      "file": "pages/domestic-renewable-policy.html"
     }
   ]
 }
