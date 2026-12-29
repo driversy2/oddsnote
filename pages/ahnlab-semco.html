@@ -86,6 +86,11 @@ table.tw td{white-space:normal;text-align:left;min-width:5.5em}table.tw th{text-
 .ruler div{display:grid;grid-template-columns:minmax(0,1fr) 8em 10em;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:2px dashed var(--dim)}
 .ruler div:last-child{border-bottom:0;padding-bottom:0}
 .ruler p{margin:0;font-size:14px}.ruler b{color:var(--coin);font-size:16px}.ruler i{font-style:normal;color:var(--dn);font-size:14px;text-align:right}
+/* 읽는 문장은 고딕, 제목·숫자·버튼·차트는 픽셀 폰트 */
+.lead,.in p,.kvs>div:not(.a),.note,.ruler p,.cap,table.tw td,.boss{font-family:"Apple SD Gothic Neo",Pretendard,"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+.lead{font-size:16.5px;line-height:1.7}.in p,.kvs>div:not(.a){font-size:15.5px;line-height:1.7}.kvs{gap:12px}
+.ruler p{font-size:15.5px}.note{font-size:13.5px}.cap{font-size:14px}table.tw td{font-size:14px;line-height:1.55}
+.boss .lab{font-family:Galmuri11,monospace;-webkit-font-smoothing:none}
 @media(max-width:600px){.ruler div{grid-template-columns:1fr auto}.ruler p{grid-column:1/-1}.days span{font-size:11px}.tags{font-size:12px}}
 </style>
 </head>
@@ -115,7 +120,7 @@ table.tw td{white-space:normal;text-align:left;min-width:5.5em}table.tw th{text-
 </div>
 <div class="pb" style="border-top:2px dashed var(--dim)">
 <div class="a" style="font-size:14px;margin-bottom:4px">왜 여기인가? 네 가지로 재 봤어요</div>
-<div class="m" style="font-size:13px">안랩의 지금 값과, 삼성전기가 그 값과 비슷했던 날이에요.</div>
+<div class="m cap">안랩의 지금 값과, 삼성전기가 그 값과 비슷했던 날이에요.</div>
 <div class="ruler">
 <div><p>출발한 날보다 몇 배 올랐나</p><b>안랩 3.48배</b><i>삼성전기 5/21~22</i></div>
 <div><p>주가가 20일 평균보다 얼마나 높나</p><b>안랩 +46%</b><i>삼성전기 5/22~26</i></div>
@@ -160,7 +165,7 @@ table.tw td{white-space:normal;text-align:left;min-width:5.5em}table.tw th{text-
 <div><b>속도</b> 안랩이 더 빠르고 거칠어요. 11/25와 12/17에 상한가가 있었고, 삼성전기의 이 구간에는 상한가가 없었어요.</div>
 <div><b>투자경고</b> 삼성전기는 광기 구간에 시가총액 최상위권이었어요. 안랩은 12/28에 투자경고로 지정돼 위탁증거금 100%, 신용 매수 제한이 걸려 있어요. 12/29에는 코스피·코스닥 합산 97위까지 올랐다는 보도가 있어 100위 경계에 서 있어요.</div>
 <div><b>거래대금</b> 삼성전기는 5/29에 20일 평균의 4.4배로 절정을 찍었어요. 안랩은 오늘 장중 5,058억, 2.1배예요. 최근 최대인 12/21 5,148억에 가깝지만 삼성전기 같은 폭발은 아직 없어요.</div>
-<div><b>오늘의 봉</b> 443,500 신고가를 찍고 370,500까지 밀렸어요. 코스닥이 <span class="up">+2.8%</span>인 날 안랩은 <span class="dn">−5.2%</span>예요. 삼성전기 6/1은 코스피 <span class="up">+3.7%</span>인 날 <span class="dn">−5.7%</span>였어요.</div>
+<div><b>오늘의 봉</b> 443,500 신고가를 찍고 370,500까지 밀렸어요. 코스닥이 <span class="up">+2.8%</span>&#8288;인 날 안랩은 <span class="dn">−5.2%</span>&#8288;예요. 삼성전기 6/1은 코스피 <span class="up">+3.7%</span>&#8288;인 날 <span class="dn">−5.7%</span>&#8288;였어요.</div>
 </div>
 <div class="pb" style="border-top:2px dashed var(--dim)">
 <div class="a" style="font-size:12px;margin-bottom:8px">12/29 장중 보안주 등락 · 안랩 혼자인가?</div>
