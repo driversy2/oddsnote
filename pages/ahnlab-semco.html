@@ -72,6 +72,21 @@ table.tw td{white-space:normal;text-align:left;min-width:5.5em}table.tw th{text-
 .hud a,.note a{color:inherit}
 @media(max-width:600px){.br{grid-template-columns:7.2em minmax(0,1fr) 6.4em}.kpi .v{font-size:21px}.box .big{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.cal{margin-top:16px;background:var(--bg);border:3px solid var(--line);padding:12px 10px}
+.cal .t{font-size:13px;color:var(--dn);margin-bottom:8px}
+.days,.tags{display:grid;grid-template-columns:repeat(9,1fr);gap:3px}
+.days span{text-align:center;padding:10px 0;font-size:13px;background:var(--dim);color:var(--sub)}
+.days .on{background:var(--coin);color:#12102a;font-weight:700}
+.days .end{background:var(--up);color:#12102a;font-weight:700}
+.days .fin{background:var(--dn);color:#12102a;font-weight:700}
+.tags{margin-top:8px;font-size:13px}
+.tags b{white-space:nowrap;text-align:center}
+.tags .on{grid-column:2/7;color:var(--coin)}.tags .end{grid-column:7;color:var(--up)}.tags .fin{grid-column:8/10;color:var(--dn)}
+.ruler{margin-top:10px}
+.ruler div{display:grid;grid-template-columns:minmax(0,1fr) 8em 10em;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:2px dashed var(--dim)}
+.ruler div:last-child{border-bottom:0;padding-bottom:0}
+.ruler p{margin:0;font-size:14px}.ruler b{color:var(--coin);font-size:16px}.ruler i{font-style:normal;color:var(--dn);font-size:14px;text-align:right}
+@media(max-width:600px){.ruler div{grid-template-columns:1fr auto}.ruler p{grid-column:1/-1}.days span{font-size:11px}.tags{font-size:12px}}
 </style>
 </head>
 <body>
@@ -90,13 +105,22 @@ table.tw td{white-space:normal;text-align:left;min-width:5.5em}table.tw th{text-
 <section class="stage" id="where">
 <div class="ph"><span>1) 현재 위치 · 삼성전기 달력으로 옮기면</span><span>STAGE 1</span></div>
 <div class="pb">
-<h1>안랩은 삼성전기의 5월 22~28일쯤, 광기 중후반이에요</h1>
+<h1>안랩은 삼성전기의 5월 21~28일쯤, 광기 중후반이에요</h1>
 <p class="lead">삼성전기는 5/29까지 오르고 <b class="a">6/1에 1차 피날레</b>가 나왔어요. 안랩의 이평 이격은 그 직전 며칠과 비슷한데, 오늘 장중에는 6/1을 닮은 봉까지 나오고 있어요. 확정은 종가를 봐야 해요.</p>
-<div class="kpis">
-<div class="kpi"><div class="l">출발일 종가 대비</div><div class="v y">3.48배</div><div class="s">삼성전기 5/21~22</div></div>
-<div class="kpi"><div class="l">주가 ÷ 20일선</div><div class="v y">146%</div><div class="s">삼성전기 5/22~26</div></div>
-<div class="kpi"><div class="l">주가 ÷ 60일선</div><div class="v y">244%</div><div class="s">삼성전기 5/27</div></div>
-<div class="kpi"><div class="l">5일선 ÷ 20일선</div><div class="v y">140%</div><div class="s">삼성전기 5/28</div></div>
+<div class="cal" role="img" aria-label="삼성전기 5월 20일부터 6월 2일 달력에서 안랩의 현재 위치는 5월 21일부터 28일 사이">
+<div class="t">삼성전기 달력</div>
+<div class="days"><span>5/20</span><span class="on">5/21</span><span class="on">5/22</span><span class="on">5/26</span><span class="on">5/27</span><span class="on">5/28</span><span class="end">5/29</span><span class="fin">6/1</span><span class="fin">6/2</span></div>
+<div class="tags"><b class="on">▲ 안랩은 지금 여기</b><b class="end">▲ 끝</b><b class="fin">▲ 피날레</b></div>
+</div>
+</div>
+<div class="pb" style="border-top:2px dashed var(--dim)">
+<div class="a" style="font-size:14px;margin-bottom:4px">왜 여기인가? 네 가지로 재 봤어요</div>
+<div class="m" style="font-size:13px">안랩의 지금 값과, 삼성전기가 그 값과 비슷했던 날이에요.</div>
+<div class="ruler">
+<div><p>출발한 날보다 몇 배 올랐나</p><b>안랩 3.48배</b><i>삼성전기 5/21~22</i></div>
+<div><p>주가가 20일 평균보다 얼마나 높나</p><b>안랩 +46%</b><i>삼성전기 5/22~26</i></div>
+<div><p>주가가 60일 평균보다 얼마나 높나</p><b>안랩 +144%</b><i>삼성전기 5/27</i></div>
+<div><p>5일선이 20일선보다 얼마나 높나</p><b>안랩 +40%</b><i>삼성전기 5/28</i></div>
 </div>
 </div>
 <div class="pb" style="border-top:2px dashed var(--dim)">
