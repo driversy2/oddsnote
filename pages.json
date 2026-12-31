@@ -69,6 +69,13 @@
       "title": "로블록스 강세 이유와 한국 관련주",
       "date": "2027-01-01",
       "file": "pages/roblox-korea.html"
+    },
+    {
+      "id": "kosdaq-january-fed",
+      "group": "시장 분석",
+      "title": "코스닥 1월과 연준 금리 방향",
+      "date": "2027-01-01",
+      "file": "pages/kosdaq-january-fed.html"
     }
   ]
 }
