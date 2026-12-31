@@ -45,7 +45,7 @@
     {
       "id": "china-policy-battery-solar",
       "group": "테마 분석",
-      "title": "중국 생산정책과 이차전지·리튬·태양광주",
+      "title": "중국 정책과 이차전지·리튬·태양광",
       "date": "2026-12-31",
       "file": "pages/china-policy-battery-solar.html"
     },
@@ -59,7 +59,7 @@
     {
       "id": "stablecoin-sto-payment-infra",
       "group": "테마 분석",
-      "title": "STO 법 시행·원화 스테이블코인, 결제 인프라 5종목",
+      "title": "STO·스테이블코인 결제 인프라주",
       "date": "2026-12-31",
       "file": "pages/stablecoin-sto-payment-infra.html"
     },
