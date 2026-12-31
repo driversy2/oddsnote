@@ -55,6 +55,13 @@
       "title": "국내 신재생 정책 뉴스와 한국 관련주",
       "date": "2026-12-31",
       "file": "pages/domestic-renewable-policy.html"
+    },
+    {
+      "id": "stablecoin-sto-payment-infra",
+      "group": "테마 분석",
+      "title": "STO 법 시행·원화 스테이블코인, 결제 인프라 5종목",
+      "date": "2026-12-31",
+      "file": "pages/stablecoin-sto-payment-infra.html"
     }
   ]
 }
