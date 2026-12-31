@@ -3,78 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4efe6">
 <title>LG CNS 장대양봉 이후 흐름</title>
-<meta name="claude:search" content="LG CNS(064400) 상장 이후 일봉으로 거래대금이 터진 +6.5% 장대양봉 다음날과 20일 흐름, 반등 중 -6.5% 장대음봉 뒤 회복 여부를 통계로 정리한 리포트. 레트로 8비트 게임 화면 스타일이며 이벤트 표, 경로 차트, 구간별 통계와 인사이트가 있다. 거래대금 배수 기준을 바꿔 다시 볼 수 있다.">
-<link rel="stylesheet" href="../fonts/galmuri.css">
-<style>
-:root{color-scheme:dark;--bg:#12102a;--card:#1d1a3e;--card2:#2a2057;--ink:#f4f1ff;--sub:#b3acd9;--line:#6c63b5;--dim:#3a3470;--up:#ff5c6c;--dn:#4fd8ff;--coin:#ffd23f;--pink:#b3264a;--ok:#5cf29a}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg) linear-gradient(transparent 50%,rgba(255,255,255,.025) 50%) 0 0/100% 4px;color:var(--ink);font:14px/1.6 Galmuri11,"Apple SD Gothic Neo","Malgun Gothic",monospace;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip;-webkit-font-smoothing:none}
-.wrap{max-width:980px;margin:0 auto;padding:16px 14px 40px;display:flex;flex-direction:column;gap:18px}
-.hud{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;background:var(--coin);color:#12102a;padding:8px 12px;border:3px solid var(--ink);box-shadow:5px 5px 0 #000;font-weight:700}
-.hud b{font-size:16px}.hud span{font-size:12px}.hud .r{margin-left:auto}
-.tick{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--sub);padding:0 2px}
-.tick i{font-style:normal;color:var(--coin)}
-.fk{display:flex;flex-wrap:wrap;gap:8px}
-.fk a{flex:1 1 110px;text-align:center;color:var(--ink);text-decoration:none;font-size:12.5px;padding:7px 4px;background:var(--card);border:3px solid var(--ink);box-shadow:3px 3px 0 #000}
-.fk a:hover,.fk a:focus-visible{background:var(--coin);color:#12102a;outline:none}
-.fk a:active{transform:translate(3px,3px);box-shadow:none}
-.stage{background:var(--card);border:3px solid var(--ink);box-shadow:5px 5px 0 #000}
-.ph{display:flex;justify-content:space-between;gap:8px;background:var(--card2);border-bottom:3px solid var(--ink);padding:6px 10px;font-weight:700;color:var(--dn);font-size:13px}
-.ph::before{content:"▶ ";color:var(--coin)}.ph span:first-child{flex:1}.ph span:last-child{color:var(--coin)}
-.ph::before{flex:none}
-.pb{padding:12px}
-h1{font-size:clamp(22px,4vw,32px);line-height:1.3;margin:2px 0 8px;font-weight:700;color:var(--coin);text-shadow:3px 3px 0 var(--pink)}
-.lead{margin:0;color:var(--ink);max-width:70ch;font-size:14.5px}
-.up{color:var(--up)}.dn{color:var(--dn)}.y{color:var(--coin)}.a{color:var(--coin)}.m{color:var(--sub)}
-.seg{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
-.seg>span{font-size:12px;color:var(--sub)}
-.seg button{font:inherit;font-size:13px;background:var(--card);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 #000;padding:5px 12px;cursor:pointer;min-height:36px}
-.seg button:active{transform:translate(3px,3px);box-shadow:none}
-.seg button[aria-pressed=true]{background:var(--coin);color:#12102a}
-.seg button:focus-visible{outline:2px dashed var(--coin);outline-offset:2px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
-.kpi{background:var(--bg);border:3px solid var(--line);padding:8px 10px}
-.kpi .l{color:var(--sub);font-size:12px}.kpi .v{font-size:24px;font-weight:700;line-height:1.3;margin:2px 0}.kpi .s{color:var(--sub);font-size:11.5px}
-svg{display:block;width:100%}
-svg text{font-family:Galmuri11,monospace;font-size:11px;fill:var(--sub)}
-.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--sub);margin-top:8px}
-.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
-table{border-collapse:collapse;width:100%;font-size:12px}
-th{color:var(--coin);font-weight:700;text-align:right;padding:6px 7px;border-bottom:3px solid var(--line);white-space:nowrap}
-td{padding:5px 7px;border-bottom:2px solid var(--dim);text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-.scroll{overflow-x:auto}
-.bars{display:flex;flex-direction:column;gap:8px}
-.br{display:grid;grid-template-columns:9em minmax(0,1fr) 7.5em;gap:8px;align-items:center;font-size:12.5px}
-.bt{height:14px;background:var(--bg);position:relative;border:2px solid var(--dim)}
-.bt span{position:absolute;top:0;bottom:0;-webkit-mask:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 9px);mask:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 9px)}
-.zero{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--line)}
-.ins{display:grid;border-top:3px solid var(--ink)}
-.in{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:12px;padding:12px;border-bottom:2px dashed var(--dim)}
-.in:last-child{border-bottom:0}
-.in .n{background:var(--coin);color:#12102a;font-weight:700;text-align:center;height:2.2em;line-height:2.2em;border:3px solid var(--ink);box-shadow:3px 3px 0 #000}
-.in h3{margin:0 0 4px;font-size:15px;color:var(--coin)}
-.in p{margin:0;color:var(--ink);font-size:13.5px;max-width:78ch}
-.tag{display:inline-block;border:2px solid var(--sub);color:var(--sub);padding:0 6px;font-size:11px}
-.tag.up{border-color:var(--up);color:var(--up)}.tag.dn{border-color:var(--dn);color:var(--dn)}.tag.y{border-color:var(--coin);color:var(--coin)}
-.note{color:var(--sub);font-size:12px;margin:0}
-.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
-.box{background:var(--bg);border:3px solid var(--line);padding:10px}
-.box .big{font-size:28px;font-weight:700;line-height:1.3}
-.box .lab{font-size:12px;color:var(--coin)}
-.boss{grid-column:1/-1;border-color:var(--coin);background:var(--card2)}
-.status{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:12px;color:var(--sub);border-top:3px solid var(--line);padding-top:10px}
-.kvs{display:grid;gap:8px;font-size:13px;max-width:90ch}
-.kvs b{color:var(--coin);font-weight:700}
-@media(max-width:600px){.br{grid-template-columns:7.2em minmax(0,1fr) 6.4em}.kpi .v{font-size:21px}.box .big{font-size:24px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+<meta name="claude:search" content="LG CNS(064400) 상장 이후 일봉으로 거래대금이 터진 +6.5% 장대양봉 다음날과 20일 흐름, 반등 중 -6.5% 장대음봉 뒤 회복 여부를 통계로 정리한 리포트. 에디토리얼 스타일이며 이벤트 표, 경로 차트, 구간별 통계와 인사이트가 있다. 거래대금 배수 기준을 바꿔 다시 볼 수 있다.">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../editorial.css">
 </head>
 <body>
 <div class="wrap">
-<div class="hud"><b>★ LG CNS · 064400</b><span>장대양봉·장대음봉 이후 흐름</span><span class="r">2026-12-24 장마감 · 일봉 463개</span></div>
+<div class="hud"><b>LG CNS · 064400</b><span>장대양봉·장대음봉 이후 흐름</span><span class="r">2026-12-24 장마감 · 일봉 463개</span></div>
+<h1>거래대금 터진 장대양봉 다음날, 시가는 뜨지만 종가는 제자리인 경우가 많았어요</h1>
+<p class="lead">다음날 장중 고가는 중앙값 기준 +8.7%까지 열렸지만, 종가는 +0.6%에 그쳤어요. 결과를 가른 건 다음날보다 <b class="a">어디서 나온 양봉이냐</b>였어요. 20일 저점 대비 30% 넘게 오른 뒤 나온 장대양봉은 20일 뒤 모두 마이너스였어요.</p>
 <div class="tick">
 <span><i>종가</i> 104,800 <span class="up">▲7.05%</span></span>
 <span><i>거래대금(추정)</i> 2,637억 · 20일 평균 1.42배</span>
@@ -82,19 +21,18 @@ th:first-child,td:first-child{text-align:left}
 <span><i>상장 후 고점</i> 153,300 (2026-06-02 장중)</span>
 </div>
 <nav class="fk" aria-label="섹션">
-<a href="#sum">1 결론</a><a href="#now">2 지금</a><a href="#path">3 경로</a><a href="#events">4 이벤트</a><a href="#regime">5 위치별</a><a href="#bear">6 장대음봉</a><a href="#method">7 기준</a>
+<a href="#sum">결론</a><a href="#now">지금</a><a href="#path">경로</a><a href="#events">이벤트</a><a href="#regime">위치별</a><a href="#bear">장대음봉</a><a href="#method">기준</a>
 </nav>
 
-<section class="stage" id="sum">
-<div class="ph"><span>1) 결론 · 장대양봉(+6.5%) + 거래대금 급증 다음날</span><span>STAGE 1</span></div>
+<section class="stage sec" id="sum">
+<h2>결론 · 장대양봉(+6.5%) + 거래대금 급증 다음날</h2>
+<div class="con">
 <div class="pb">
-<h1>거래대금 터진 장대양봉 다음날, 시가는 뜨지만 종가는 제자리인 경우가 많았어요</h1>
-<p class="lead">다음날 장중 고가는 중앙값 기준 +8.7%까지 열렸지만, 종가는 +0.6%에 그쳤어요. 결과를 가른 건 다음날보다 <b class="a">어디서 나온 양봉이냐</b>였어요. 20일 저점 대비 30% 넘게 오른 뒤 나온 장대양봉은 20일 뒤 모두 마이너스였어요.</p>
 <div class="seg" role="group" aria-label="거래대금 급증 기준"><span>거래대금 급증 = 20일 평균의</span><button id="t15" data-t="1.5">1.5배+</button><button id="t2" data-t="2" aria-pressed="true">2배+ (선택 기준)</button><button id="t3" data-t="3">3배+</button><button id="t0" data-t="0">조건 없음</button></div>
 <div class="kpis" id="kpis"></div>
 <div style="margin-top:14px">
 <svg id="price" height="300" role="img" aria-label="상장 이후 LG CNS 종가와 장대양봉·장대음봉 표시"></svg>
-<div class="lg"><span><i style="background:var(--up)"></i>기준 충족 장대양봉</span><span><i style="background:#8a3a55"></i>거래대금 미달 장대양봉</span><span><i style="background:var(--dn)"></i>장대음봉(-6.5%)</span><span><i style="background:var(--line)"></i>거래대금 (20일 평균 대비 배수)</span></div>
+<div class="lg"><span><i style="background:var(--up)"></i>기준 충족 장대양봉</span><span><i style="background:var(--up2)"></i>거래대금 미달 장대양봉</span><span><i style="background:var(--dn)"></i>장대음봉(-6.5%)</span><span><i style="background:var(--line)"></i>거래대금 (20일 평균 대비 배수)</span></div>
 </div>
 </div>
 <div class="ins" id="ins">
@@ -104,10 +42,11 @@ th:first-child,td:first-child{text-align:left}
 <div class="in"><div class="n">4</div><div><h3>반등 중 장대음봉은 대부분 추세 반락이었어요</h3><p>20일 저점 대비 15% 넘게 오른 상태에서 나온 −6.5% 장대음봉 11번 중, 20거래일 안에 음봉 전날 종가를 되찾은 건 2번뿐이었어요. 특히 +50% 넘게 오른 뒤 나온 7번은 한 번도 회복하지 못했고 20일 뒤 평균 −24%였어요. 반대로 바닥권 장대음봉은 7번 중 4번이 회복해서 투매 뒤 반등에 가까웠어요.</p></div></div>
 <div class="in"><div class="n">5</div><div><h3>지금은 과거 기준으로 '많이 오른 뒤의 장대양봉' 쪽이에요</h3><p>12/24 양봉은 20일 저점 대비 +48% 위치에서 나왔고, 거래대금은 20일 평균의 1.42배로 2배 기준엔 못 미쳐요. 과거 고점 직전 패턴(긴 윗꼬리, 이튿날 장대음봉)은 아직 없어요. 다만 이번 상승은 23거래일에 걸쳐 완만하게 올라와 8~14일 만에 급등했던 지난 두 번과 모양이 달라서, 과거 통계를 그대로 대입하긴 어려워요.</p></div></div>
 </div>
-</section>
+</div></section>
 
-<section class="stage" id="now">
-<div class="ph"><span>2) 지금 위치 · 2026-12-24 장대양봉 점검</span><span>STAGE 2</span></div>
+<section class="stage sec" id="now">
+<h2>지금 위치 · 2026-12-24 장대양봉 점검</h2>
+<div class="con">
 <div class="pb">
 <div class="cols3">
 <div class="box"><div class="lab">오늘 캔들</div><div class="big up">+7.05%</div><div class="m">시가 96,300 · 고가 105,700 · 종가 104,800<br>몸통 +8.8% · 윗꼬리 9% (고가 근처 마감)</div></div>
@@ -115,45 +54,50 @@ th:first-child,td:first-child{text-align:left}
 <div class="box"><div class="lab">위치 (20일 저점 대비)</div><div class="big up">+48%</div><div class="m">11/23 종가 61,800 이후 23거래일 +69.6%<br>과거 +30% 이상 구간 장대양봉 7번 모두 D+20 하락</div></div>
 <div class="box boss"><div class="lab">이번 상승에서 이미 보인 매물소화</div><div>12/04에 거래대금 6.4배로 −6.39% 음봉이 나왔지만(기준 −6.5%에 살짝 못 미침), 3거래일 뒤 12/09에 12/03 종가 90,800을 되찾았어요. 과거 고점에서 나온 음봉들과 달리 매물을 소화하고 올라온 흐름이에요.</div></div>
 </div>
-<div class="scroll" style="margin-top:14px"><table><thead><tr><th>지켜볼 가격</th><th>가격</th><th>의미</th></tr></thead><tbody>
+<div class="scroll" style="margin-top:14px"><table><thead><tr><th>지켜볼 가격</th><th>가격</th><th style="text-align:left">의미</th></tr></thead><tbody>
 <tr><td>12/24 장대양봉 시가</td><td>96,300</td><td style="text-align:left;white-space:normal">종가로 깨지면 오늘 양봉 실패 신호 (과거 4번 중 3번 하락)</td></tr>
 <tr><td>12/17 장대양봉 시가</td><td>92,300</td><td style="text-align:left;white-space:normal">직전 장대양봉 지지선</td></tr>
 <tr><td>12/24 고가</td><td>105,700</td><td style="text-align:left;white-space:normal">다음날 갭상승 후 이 위를 못 지키면 '갭 뜨고 밀림' 패턴</td></tr>
 </tbody></table></div>
 <p class="note" style="margin-top:10px">다음 거래일은 12/28(월)이에요(12/25 휴장). 위 가격은 일봉 통계에서 나온 참고선이고 매매 권유가 아니에요.</p>
 </div>
-</section>
+</div></section>
 
-<section class="stage" id="path">
-<div class="ph"><span>3) 장대양봉 이후 20거래일 경로 · 이벤트 종가 = 0%</span><span>STAGE 3</span></div>
+<section class="stage sec" id="path">
+<h2>장대양봉 이후 20거래일 경로 · 이벤트 종가 = 0%</h2>
+<div class="con">
 <div class="pb grid2">
-<div><svg id="spag" height="300" role="img" aria-label="이벤트별 20일 수익률 경로와 중앙값"></svg><div class="lg"><span><i style="background:var(--coin)"></i>중앙값 경로</span><span><i style="background:#a8455d"></i>오른 이벤트</span><span><i style="background:#3a86a8"></i>내린 이벤트</span></div></div>
-<div><div class="a" style="font-size:12px;margin-bottom:8px">기간별 수익률 중앙값 · 상승 확률</div><div class="bars" id="hz"></div>
+<div><svg id="spag" height="300" role="img" aria-label="이벤트별 20일 수익률 경로와 중앙값"></svg><div class="lg"><span><i style="background:var(--coin)"></i>중앙값 경로</span><span><i style="background:var(--up2)"></i>오른 이벤트</span><span><i style="background:var(--dn2)"></i>내린 이벤트</span></div></div>
+<div><div class="a" style="margin-bottom:8px">기간별 수익률 중앙값 · 상승 확률</div><div class="bars" id="hz"></div>
 <p class="note" style="margin-top:12px">다음날(D+1) 행은 전날 종가 대비예요. '장중 고가'와 '장중 저가'는 다음날 하루 동안 열린 폭이에요.</p></div>
 </div>
-</section>
+</div></section>
 
-<section class="stage" id="events">
-<div class="ph"><span>4) 이벤트 목록</span><span id="evn">EVENTS</span></div>
+<section class="stage sec" id="events">
+<h2>이벤트 목록<span id="evn">EVENTS</span></h2>
+<div class="con">
 <div class="scroll"><table id="evt"></table></div>
 <p class="note pb">D+20이 비어 있으면 아직 20거래일이 지나지 않은 이벤트예요. 연속은 전날도 +6.5% 이상이었던 날이에요.</p>
-</section>
+</div></section>
 
-<section class="stage" id="regime">
-<div class="ph"><span>5) 위치별 결과 · 20일 저점 대비 상승률로 나눔</span><span>STAGE 5</span></div>
+<section class="stage sec" id="regime">
+<h2>위치별 결과 · 20일 저점 대비 상승률로 나눔</h2>
+<div class="con">
 <div class="pb"><div class="bars" id="reg"></div>
 <p class="note" style="margin-top:12px">막대는 각 구간 이벤트의 중앙값이에요. 괄호 안은 플러스로 끝난 비율이에요.</p></div>
-</section>
+</div></section>
 
-<section class="stage" id="bear">
-<div class="ph"><span>6) 장대음봉(−6.5%) 이후 · 매물소화 재반등 vs 추세 반락</span><span>STAGE 6</span></div>
+<section class="stage sec" id="bear">
+<h2>장대음봉(−6.5%) 이후 · 매물소화 재반등 vs 추세 반락</h2>
+<div class="con">
 <div class="pb cols3" id="bearbox"></div>
 <div class="scroll"><table id="bt"></table></div>
 <p class="note pb">재반등은 20거래일 안에 종가가 음봉 전날 종가를 되찾은 경우예요. 흔들기는 음봉 저가를 한 번 깬 뒤에 되찾은 경우예요.</p>
-</section>
+</div></section>
 
-<section class="stage" id="method">
-<div class="ph"><span>7) 기준과 한계</span><span>INFO</span></div>
+<section class="stage sec" id="method">
+<h2>기준과 한계</h2>
+<div class="con">
 <div class="pb kvs">
 <div><b>데이터</b> Investing.com 일별 시세(시가·고가·저가·종가·거래량), 2025-02-05 상장일 ~ 2026-12-24, 463거래일. 이 세션에서 키움 OpenAPI 도구를 쓸 수 없어 대신 사용했어요.</div>
 <div><b>거래대금</b> 공식 거래대금이 아니라 (고가+저가+종가)/3 × 거래량으로 추정했어요. 배수 비교용이라 방향은 같지만 금액은 실제와 조금 달라요.</div>
@@ -162,7 +106,7 @@ th:first-child,td:first-child{text-align:left}
 <div><b>반등 중</b> 음봉 전날 종가가 직전 20거래일 최저 종가보다 15% 이상 높을 때로 정했어요.</div>
 <div><b>한계</b> 표본이 15건 안팎이고 큰 급등 두 번(2025-06, 2026-05~06)에 이벤트가 몰려 있어 독립 표본은 훨씬 적어요. 배당락(2025-08-20, 2026-03-30, 2026-08-19)은 보정하지 않았어요. 과거 통계일 뿐 앞으로를 보장하지 않아요.</div>
 </div>
-</section>
+</div></section>
 
 <p class="note">이어지는 글: <a href="../#lgcns-pattern" target="_top" class="a">LG CNS 패턴 변화와 현재 위치 ▶</a> (12/26 · 장대양봉 → 매물소화 리듬, 매물대, 수급)</p>
 <div class="status"><span>투자 판단 참고용 · 투자 권유 아님</span><span class="a">● DATA 2026-12-24 15:30 KST 마감</span></div>
@@ -179,7 +123,7 @@ const f=(x,d=1)=>x==null?'—':(x>0?'+':'')+x.toFixed(d)+'%';
 const cls=x=>x==null?'m':x>0?'up':x<0?'dn':'';
 const n0=x=>x.toLocaleString('ko-KR');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const UP='#ff5c6c',DN='#4fd8ff',COIN='#ffd23f';
+const UP='var(--up)',DN='var(--dn)',COIN='var(--coin)';
 let th=2;
 const evs=()=>D.bulls.filter(e=>th===0||(e.ratio!=null&&e.ratio>=th));
 
@@ -238,17 +182,17 @@ function priceChart(){
   const svg=document.getElementById('price');const W=svg.clientWidth||900,H=300,pl=48,pr=8,pt=10,vb=60,pb=22;
   const n=daily.length,cs=daily.map(r=>r[4]);const lo=Math.min(...daily.map(r=>r[3]))*0.97,hi=Math.max(...cs)*1.04;
   const x=i=>pl+i/(n-1)*(W-pl-pr),ph=H-pt-pb-vb-14,y=v=>pt+(1-(v-lo)/(hi-lo))*ph;
-  let s='<g shape-rendering="crispEdges">';
-  for(let v=40000;v<=hi;v+=20000){if(v<lo)continue;s+=`<line x1="${pl}" x2="${W-pr}" y1="${Math.round(y(v))}" y2="${Math.round(y(v))}" stroke="#3a3470" stroke-dasharray="4 4"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v/1000}K</text>`}
+  let s='<g>';
+  for(let v=40000;v<=hi;v+=20000){if(v<lo)continue;s+=`<line x1="${pl}" x2="${W-pr}" y1="${Math.round(y(v))}" y2="${Math.round(y(v))}" stroke="var(--dim)" stroke-dasharray="4 4"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v/1000}K</text>`}
   const vb0=H-pb,vmax=8;
-  daily.forEach((r,i)=>{if(r[6]==null)return;const hgt=Math.round(Math.min(r[6],vmax)/vmax*vb);s+=`<rect x="${Math.round(x(i))-1}" y="${vb0-hgt}" width="2" height="${hgt}" fill="${r[6]>=th&&th?'#6c63b5':'#2c2760'}"/>`});
+  daily.forEach((r,i)=>{if(r[6]==null)return;const hgt=Math.round(Math.min(r[6],vmax)/vmax*vb);s+=`<rect x="${Math.round(x(i))-1}" y="${vb0-hgt}" width="2" height="${hgt}" fill="${r[6]>=th&&th?'var(--line)':'var(--dim)'}"/>`});
   if(th)s+=`<line x1="${pl}" x2="${W-pr}" y1="${Math.round(vb0-th/vmax*vb)}" y2="${Math.round(vb0-th/vmax*vb)}" stroke="${COIN}" stroke-dasharray="3 3"/><text x="${pl-6}" y="${vb0-th/vmax*vb+4}" text-anchor="end" style="fill:${COIN}">${th}x</text>`;
-  s+=`<polyline fill="none" stroke="#f4f1ff" stroke-width="2" stroke-linejoin="miter" points="${cs.map((c,i)=>x(i).toFixed(1)+','+y(c).toFixed(1)).join(' ')}"/>`;
+  s+=`<polyline fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="miter" points="${cs.map((c,i)=>x(i).toFixed(1)+','+y(c).toFixed(1)).join(' ')}"/>`;
   let lastM='';
   daily.forEach((r,i)=>{const m=r[0].slice(0,7);if(m!==lastM&&(m.endsWith('-01')||m.endsWith('-04')||m.endsWith('-07')||m.endsWith('-10'))){s+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${m.slice(2).replace('-','.')}</text>`}lastM=m});
   const on=new Set(evs().map(e=>e.d));
-  D.bulls.forEach(e=>{const i=idx[e.d];const X=Math.round(x(i))-4,Y=Math.round(y(daily[i][3]))+5;s+=`<rect x="${X}" y="${Y}" width="8" height="8" fill="${on.has(e.d)?UP:'#8a3a55'}" stroke="#12102a" stroke-width="1"><title>${e.d} ${f(e.chg)} · ${e.ratio==null?'':e.ratio.toFixed(1)+'x'}</title></rect>`});
-  D.bears.forEach(b=>{const i=idx[b.d];const X=Math.round(x(i))-4,Y=Math.round(y(daily[i][2]))-13;s+=`<rect x="${X}" y="${Y}" width="8" height="8" fill="${DN}" stroke="#12102a" stroke-width="1"><title>${b.d} ${f(b.chg)} · ${b.res}</title></rect>`});
+  D.bulls.forEach(e=>{const i=idx[e.d];const X=Math.round(x(i))-4,Y=Math.round(y(daily[i][3]))+5;s+=`<rect x="${X}" y="${Y}" width="8" height="8" fill="${on.has(e.d)?UP:'var(--up2)'}" stroke="var(--bg)" stroke-width="1"><title>${e.d} ${f(e.chg)} · ${e.ratio==null?'':e.ratio.toFixed(1)+'x'}</title></rect>`});
+  D.bears.forEach(b=>{const i=idx[b.d];const X=Math.round(x(i))-4,Y=Math.round(y(daily[i][2]))-13;s+=`<rect x="${X}" y="${Y}" width="8" height="8" fill="${DN}" stroke="var(--bg)" stroke-width="1"><title>${b.d} ${f(b.chg)} · ${b.res}</title></rect>`});
   s+='</g>';
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
 }
@@ -257,10 +201,10 @@ function spag(){
   const E=evs();const paths=E.map(e=>{const i=idx[e.d],c0=daily[i][4];const p=[];for(let k=0;k<=20&&i+k<daily.length;k++)p.push((daily[i+k][4]/c0-1)*100);return p});
   const all=paths.flat();const lo=Math.max(-50,Math.min(-10,...all)),hi=Math.min(80,Math.max(10,...all));
   const x=k=>pl+k/20*(W-pl-pr),y=v=>pt+(1-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo))*(H-pt-pb);
-  let s='<g shape-rendering="crispEdges">';
-  for(let v=Math.ceil(lo/10)*10;v<=hi;v+=10)s+=`<line x1="${pl}" x2="${W-pr}" y1="${Math.round(y(v))}" y2="${Math.round(y(v))}" stroke="${v===0?'#6c63b5':'#3a3470'}" ${v===0?'':'stroke-dasharray="4 4"'}/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v>0?'+':''}${v}%</text>`;
+  let s='<g>';
+  for(let v=Math.ceil(lo/10)*10;v<=hi;v+=10)s+=`<line x1="${pl}" x2="${W-pr}" y1="${Math.round(y(v))}" y2="${Math.round(y(v))}" stroke="${v===0?'var(--line)':'var(--dim)'}" ${v===0?'':'stroke-dasharray="4 4"'}/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v>0?'+':''}${v}%</text>`;
   [0,5,10,15,20].forEach(k=>s+=`<text x="${x(k)}" y="${H-6}" text-anchor="${k===0?'start':k===20?'end':'middle'}">D+${k}</text>`);
-  paths.forEach((p,j)=>s+=`<polyline fill="none" stroke="${(p[p.length-1]||0)>=0?'#a8455d':'#3a86a8'}" stroke-width="1.5" points="${p.map((v,k)=>x(k).toFixed(1)+','+y(v).toFixed(1)).join(' ')}"><title>${esc(E[j].d)}</title></polyline>`);
+  paths.forEach((p,j)=>s+=`<polyline fill="none" stroke="${(p[p.length-1]||0)>=0?'var(--up2)':'var(--dn2)'}" stroke-width="1.5" points="${p.map((v,k)=>x(k).toFixed(1)+','+y(v).toFixed(1)).join(' ')}"><title>${esc(E[j].d)}</title></polyline>`);
   const mp=[];for(let k=0;k<=20;k++){const v=med(paths.map(p=>p[k]??null));if(v!=null)mp.push([k,v])}
   s+=`<polyline fill="none" stroke="${COIN}" stroke-width="3" stroke-linejoin="miter" points="${mp.map(([k,v])=>x(k).toFixed(1)+','+y(v).toFixed(1)).join(' ')}"/>`;
   const last=mp[mp.length-1];if(last)s+=`<text x="${x(last[0])-4}" y="${y(last[1])-8}" text-anchor="end" style="fill:${COIN}">중앙 ${f(last[1])}</text>`;
