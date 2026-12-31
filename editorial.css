@@ -47,6 +47,7 @@ main>.s{margin:0 0 20px}.con>.s{margin:0 0 10px}.card+.s{margin-top:10px}
 p.n{margin:12px 0;max-width:46em}
 .risk{margin-top:36px}.risk h2{margin-bottom:10px}.risk p{max-width:46em}.risk strong{font-family:var(--serif)}
 .kpis,.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:18px 20px;margin:18px 0}
+.kpis.met{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px}.kpis.met .v{font-size:22px}
 .kpi,.box{border-top:1px solid var(--line);padding-top:10px}
 .kpi .l,.box .lab{font-size:14px;color:var(--sub)}.kpi .v,.box .big{font:700 30px/1.35 var(--serif);font-variant-numeric:tabular-nums}.kpi .s{font-size:13.5px}
 .boss{grid-column:1/-1;border:0;background:var(--soft);padding:16px 18px;margin-top:8px}.boss .lab{font-weight:700;color:var(--ink)}
@@ -98,7 +99,7 @@ input[type=checkbox]{accent-color:var(--coin);width:18px;height:18px;vertical-al
 @media(max-width:600px){main,.wrap:not(.card){padding:20px 16px 48px}.lead{font-size:17px}#gov b{font-size:18px}
 .br{grid-template-columns:7em minmax(0,1fr) 6.6em;gap:8px;font-size:14px}.row{grid-template-columns:8em minmax(0,1fr) 4.4em;gap:8px;font-size:14px}
 table{font-size:14px}th{font-size:13px}th,td{padding-left:9px}.hud .r{margin-left:0;width:100%}.tick{grid-template-columns:1fr 1fr;gap:10px 16px;font-size:15px}ul.tl li:has(>.dt){grid-template-columns:minmax(0,1fr)}
-#pick button{padding:6px 12px}}
+#pick button{padding:6px 12px}.kpis.met{gap:12px 10px}.kpis.met .v{font-size:18px}.kpis.met .l,.kpis.met .s{font-size:13px}}
 
 /* 안랩 글의 달력과 눈금 비교 */
 .cal .t{font-size:14px;color:var(--sub);margin-bottom:6px}.days,.tags{display:grid;grid-template-columns:repeat(9,1fr);gap:3px}
