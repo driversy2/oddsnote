@@ -25,8 +25,8 @@ main>.s{margin:0 0 20px}.con>.s{margin:0 0 10px}.card+.s{margin-top:10px}
 .lead{font-size:18px;line-height:1.8;margin:0 0 26px}.lead .a{color:inherit;background:var(--hl);padding:0 3px}
 #gov{margin:0 0 34px}#gov b{display:block;font:700 20px/1.7 var(--serif)}#gov em{font-style:normal;background:var(--hl);padding:0 3px}#gov span{display:block;margin-top:10px;font-size:16px;color:var(--sub)}
 .jump{display:inline-block;margin:0 0 16px;color:var(--coin);font-size:15px}
-/* 핵심 문장 강조: 빨간 물결 밑줄 */
-.wv{text-decoration:underline wavy var(--up) 1.5px;text-underline-offset:5px;text-decoration-skip-ink:none}
+/* 핵심 문장 강조: 선명한 빨간 직선 밑줄 */
+.wv{text-decoration:underline solid #ff1f1f 2px;text-underline-offset:5px;text-decoration-skip-ink:none}
 .up{color:var(--up)}.dn{color:var(--dn)}.a,.y,.cn,.kr{color:var(--coin)}
 .card{margin:0 0 20px}
 
