@@ -16,7 +16,7 @@
 <p class="s" id="sum" aria-live="polite"></p>
 </div></section>
 <section class="sec"><h2 id="line-h">D 종가 = 100으로 맞춘 누적 흐름</h2><div class="con">
-<div class="card"><div id="legend"><span><i style="background:var(--hy)"></i>현대차 그룹 평균</span><span><i style="background:var(--lg)"></i>LG전자 연관 평균</span><span><i style="background:var(--sub)"></i>코스피</span></div><div id="chart"></div><div id="tip" aria-live="polite"></div></div>
+<div class="card"><div id="legend"><span><i style="background:var(--hy)"></i>현대차 그룹 평균</span><span><i style="background:var(--ink)"></i>LG전자 연관 평균</span><span><i style="background:var(--sub)"></i>코스피</span></div><div id="chart"></div><div id="tip" aria-live="polite"></div></div>
 </div></section>
 <section class="sec"><h2 id="bar-h">종목별 등락률</h2><div class="con">
 <div class="card"><div id="tabs"></div><div id="bars"></div></div>
@@ -59,7 +59,7 @@ const M=[['사전 10일 누적','pre',2],['D+1 당일','d1',3],['개막 후 5일
 let yi=D.length-1,mk=3;
 D.slice().reverse().forEach((e,n)=>$('ysel').add(new Option('CES '+e.y+' · '+e.sched,D.length-1-n)));
 M.forEach(([t,key,c])=>{const b=document.createElement('button');b.textContent=t;b.dataset.c=c;b.onclick=()=>{mk=c;draw()};$('tabs').append(b)});
-const COL={H:'var(--coin)',L:'var(--dn)',K:'var(--sub)'};
+const COL={H:'var(--coin)',L:'var(--ink)',K:'var(--sub)'};
 function line(e){
  const w=Math.max(280,$('chart').clientWidth||320),h=Math.round(Math.min(300,w*.62)),pl=38,pr=8,pt=10,pb=24;
  const S=[['H',e.g.H.path],['L',e.g.L.path],['K',e.k.path]];
