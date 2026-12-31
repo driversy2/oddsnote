@@ -263,7 +263,8 @@ button{font:inherit;color:inherit}
   /* 본문 */
   function show(){
     var p=curPage();if(!p)return;
-    if(curId()!==p.id){try{history.replaceState(null,'','#'+p.id)}catch(e){}}
+    // 주소에 #id가 없으면 그대로 두고(메인 주소 유지) 최신 글만 보여줌. 없는 id가 붙어 있을 때만 해시를 지움
+    if(curId()&&curId()!==p.id){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
     // 현재 글이 선택한 기간 밖이면 그 글의 연도·전체로 이동
     if(!inRange(p,state.y,state.r)){state.y=p._y;state.r='all';lastKey=''}
     cur.textContent=p.title;document.title=p.title+' · Odds Note';
