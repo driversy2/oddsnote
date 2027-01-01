@@ -76,6 +76,13 @@
       "title": "코스닥 20년 통계: 4월·1분기·홀수해",
       "date": "2027-01-01",
       "file": "pages/kosdaq-january-fed.html"
+    },
+    {
+      "id": "copper-tariff",
+      "group": "테마 분석",
+      "title": "구리 관세와 국내 구리주",
+      "date": "2027-01-01",
+      "file": "pages/copper-tariff.html"
     }
   ]
 }
