@@ -10,8 +10,8 @@
 <script>try{if(localStorage.getItem('oddsnote-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-:root{color-scheme:light;--bg:#f4efe6;--side:#ece5d8;--soft:#e2dacb;--hl:#efe0b8;--ink:#2a2826;--sub:#625c54;--line:#bdb4a5;--dim:#d6cdbd;--coin:#7d5410;--w:340px;--serif:"Noto Serif KR","Nanum Myeongjo",AppleMyungjo,serif}
-:root[data-theme=dark]{color-scheme:dark;--bg:#1c1a17;--side:#24211d;--soft:#312c26;--hl:#4b3e1e;--ink:#ece5d8;--sub:#b5ac9e;--line:#5d554a;--dim:#39342d;--coin:#dcae62}
+:root{color-scheme:light;--bg:#f4efe6;--side:#ece5d8;--soft:#e2dacb;--hl:#efe0b8;--ink:#2a2826;--sub:#625c54;--line:#bdb4a5;--dim:#d6cdbd;--coin:#7d5410;--like:#a8302b;--w:340px;--serif:"Noto Serif KR","Nanum Myeongjo",AppleMyungjo,serif}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1c1a17;--side:#24211d;--soft:#312c26;--hl:#4b3e1e;--ink:#ece5d8;--sub:#b5ac9e;--line:#5d554a;--dim:#39342d;--coin:#dcae62;--like:#ec8b83}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -66,6 +66,9 @@ button{font:inherit;color:inherit}
 .bar{display:flex;align-items:center;gap:8px;padding:6px 14px;border-bottom:1px solid var(--line);min-height:52px}
 .bar .pbtn{padding:4px 12px;font-size:14px;white-space:nowrap}
 a.pbtn{display:inline-flex;align-items:center}
+#like{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+#like svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+#like.on{color:var(--like);border-color:var(--like)}#like.on svg{fill:currentColor}
 #menubtn{display:none}
 .bar .cur{flex:1;font-size:15px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #frame{flex:1;width:100%;border:0;background:var(--bg)}
@@ -107,6 +110,7 @@ a.pbtn{display:inline-flex;align-items:center}
     <button class="pbtn" id="older" aria-label="더 오래된 글" title="더 오래된 글">◀</button>
     <button class="pbtn" id="newer" aria-label="더 최근 글" title="더 최근 글">▶</button>
     <div class="cur" id="cur"></div>
+    <button class="pbtn" id="like" type="button" aria-label="좋아요" title="좋아요" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z"/></svg><span id="liken"></span></button>
     <button class="pbtn" id="theme" type="button" aria-pressed="false">다크</button>
     <a class="pbtn hint" id="open" target="_blank" rel="noopener" hidden>새 탭 ↗</a>
   </div>
@@ -275,6 +279,41 @@ a.pbtn{display:inline-flex;align-items:center}
   }
   function drawAll(){drawPeriod();drawList()}
 
+  /* 좋아요: 글 id마다 수를 외부 카운터(Abacus)에 저장. 여러 번 눌러도 누른 만큼 더함.
+     LIKE_NS나 글 id를 바꾸면 수가 0부터 다시 시작함. 로컬에서 열면 시험용 이름을 써서 실제 수에 섞이지 않음 */
+  var LIKE_API='https://abacus.jasoncameron.dev/',LIKE_NS='k9cb261979b4fc364',LKEY='oddsnote-liked';
+  if(!/\.github\.io$/.test(location.hostname))LIKE_NS+='-test';
+  var likeB=$('like'),likeN=$('liken'),likes={},liked={},likeId='';
+  try{liked=JSON.parse(localStorage.getItem(LKEY))||{}}catch(e){}
+  function likeCall(kind,id){
+    return fetch(LIKE_API+kind+'/'+LIKE_NS+'/'+encodeURIComponent(id),{cache:'no-store',referrerPolicy:'no-referrer'}).then(function(r){
+      if(r.status===404&&kind==='get')return 0; // 아직 아무도 누르지 않은 글
+      if(!r.ok)throw new Error(r.status);
+      return r.json().then(function(j){return +j.value||0});
+    });
+  }
+  function drawLike(){
+    var n=likes[likeId];
+    likeN.textContent=n==null?'':n.toLocaleString('ko-KR');
+    likeB.classList.toggle('on',!!liked[likeId]);
+    likeB.setAttribute('aria-label','좋아요'+(n==null?'':' '+n+'개'));
+  }
+  function showLike(id){
+    if(likeId===id)return;
+    likeId=id;likeB.hidden=false;drawLike();
+    likeCall('get',id).then(function(v){likes[id]=Math.max(v,likes[id]||0);drawLike()}).catch(function(){});
+  }
+  likeB.onclick=function(){
+    var id=likeId,was=liked[id],known=likes[id]!=null;
+    likes[id]=(likes[id]||0)+1;liked[id]=1;drawLike();
+    likeCall('hit',id).then(function(v){
+      likes[id]=Math.max(v,likes[id]);drawLike();
+      try{localStorage.setItem(LKEY,JSON.stringify(liked))}catch(e){}
+    }).catch(function(){ // 저장에 실패하면 누르기 전으로 되돌림
+      if(--likes[id]<=0&&!known)delete likes[id];if(!was)delete liked[id];drawLike();
+    });
+  };
+
   /* 본문 */
   function show(){
     var p=curPage();if(!p)return;
@@ -286,6 +325,7 @@ a.pbtn{display:inline-flex;align-items:center}
     openA.href=p.file+'?v='+BUILD;openA.hidden=false;
     empty.hidden=true;frame.hidden=false;
     if(frame.getAttribute('data-id')!==p.id){frame.setAttribute('data-id',p.id);frame.src=p.file+'?v='+BUILD;if(isDark())paintEarly()}
+    showLike(p.id);
     var i=pages.indexOf(p);
     $('newer').disabled=i<=0;$('older').disabled=i>=pages.length-1;
     drawAll();
