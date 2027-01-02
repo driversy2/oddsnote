@@ -66,6 +66,9 @@ button{font:inherit;color:inherit}
 .bar{display:flex;align-items:center;gap:8px;padding:6px 14px;border-bottom:1px solid var(--line);min-height:52px}
 .bar .pbtn{padding:4px 12px;font-size:14px;white-space:nowrap}
 a.pbtn{display:inline-flex;align-items:center}
+#theme{display:inline-flex;align-items:center;justify-content:center;width:40px;padding:0;flex:none}
+#theme svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#theme .sun,:root[data-theme=dark] #theme .moon{display:none}:root[data-theme=dark] #theme .sun{display:block}
 #like{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
 #like svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 #like.on{color:var(--like);border-color:var(--like)}#like.on svg{fill:currentColor}
@@ -111,7 +114,7 @@ a.pbtn{display:inline-flex;align-items:center}
     <button class="pbtn" id="newer" aria-label="더 최근 글" title="더 최근 글">▶</button>
     <div class="cur" id="cur"></div>
     <button class="pbtn" id="like" type="button" aria-label="좋아요" title="좋아요" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z"/></svg><span id="liken"></span></button>
-    <button class="pbtn" id="theme" type="button" aria-pressed="false">다크</button>
+    <button class="pbtn" id="theme" type="button" aria-label="다크 테마로 바꾸기" title="다크 테마로 바꾸기"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     <a class="pbtn hint" id="open" target="_blank" rel="noopener" hidden>새 탭 ↗</a>
   </div>
   <iframe id="frame" title="분석 페이지" hidden></iframe>
@@ -131,7 +134,7 @@ a.pbtn{display:inline-flex;align-items:center}
   function isDark(){return root.getAttribute('data-theme')==='dark'}
   function paint(doc){try{var r=doc.documentElement;if(isDark())r.setAttribute('data-theme','dark');else r.removeAttribute('data-theme')}catch(e){}}
   function syncTheme(){
-    var d=isDark();themeB.setAttribute('aria-pressed',d?'true':'false');
+    var d=isDark(),l=(d?'밝은':'다크')+' 테마로 바꾸기';themeB.setAttribute('aria-label',l);themeB.title=l;
     document.querySelector('meta[name=theme-color]').content=d?'#1c1a17':'#f4efe6';
     paint(frame.contentDocument);
   }

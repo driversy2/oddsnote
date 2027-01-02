@@ -8,7 +8,7 @@
 - `pages.json` — 메뉴 항목 목록 (`id`, `group`, `title`, `date`, `file`, 선택 `series`).
 - `pages/` — 주제별 단독 HTML 페이지.
 - `editorial.css` — 모든 글이 함께 쓰는 테마. 색은 맨 위 `:root` 변수에서만 바꿔요. (메뉴 색은 `index.html` 안에 있어요.)
-- 다크 테마 — 위쪽 `다크` 버튼으로 전환하고 브라우저에 저장돼요. 글 색은 `editorial.css`의 `:root[data-theme=dark]`, 메뉴 색은 `index.html`의 같은 규칙에서 바꿔요. 새 탭에서도 다크로 보이게 하려면 글 `<head>`에 `pages/kki-hypothesis.html`의 첫 `<script>` 줄을 넣어요.
+- 다크 테마 — 위쪽 해·달 버튼으로 전환하고 브라우저에 저장돼요. 글 색은 `editorial.css`의 `:root[data-theme=dark]`, 메뉴 색은 `index.html`의 같은 규칙에서 바꿔요. 새 탭에서도 다크로 보이게 하려면 글 `<head>`에 `pages/kki-hypothesis.html`의 첫 `<script>` 줄을 넣어요.
 - 면책 문구 — 메뉴 화면은 `index.html`의 `#foot`에 늘 보이고, 새 탭으로 연 글은 `editorial.css`의 `body::after`가 맨 아래에 보여줘요. 글마다 따로 쓰지 않아요.
 - `fonts/` — 제목 Noto Serif KR, 본문 Pretendard (둘 다 SIL OFL 1.1). 모든 페이지가 `fonts/fonts.css`를 쓰고, 필요한 글자 조각만 내려받아요.
 
