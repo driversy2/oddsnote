@@ -21,5 +21,5 @@
 ## 새 주제 추가
 
 1. `pages/<id>.html`에 페이지 파일을 넣는다 (`../fonts/fonts.css`와 `../editorial.css`를 연결하고 색은 `var(--up)` 같은 변수로 쓴다. 뼈대는 `<section class="sec"><h2>소제목</h2><div class="con">내용</div></section>`).
-2. `pages.json`의 `pages`에 `id, group("종목 분석" 또는 "테마 분석"), title, date(YYYY-MM-DD), file` 항목을 추가한다.
+2. `pages.json`의 `pages`에 `id, group("종목 분석", "테마 분석", "시장 분석", "특집" 중 하나), title, date(YYYY-MM-DD), file` 항목을 추가한다.
 3. 커밋·푸시하면 GitHub Pages가 반영한다.

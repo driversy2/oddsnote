@@ -83,6 +83,13 @@
       "title": "구리 관세와 국내 구리주",
       "date": "2027-01-01",
       "file": "pages/copper-tariff.html"
+    },
+    {
+      "id": "surge-kki",
+      "group": "특집",
+      "title": "크게 터지기 전에 보인 끼",
+      "date": "2027-01-02",
+      "file": "pages/surge-kki.html"
     }
   ]
 }
