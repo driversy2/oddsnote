@@ -3,6 +3,11 @@
 --bg:#f4efe6;--card:#f4efe6;--soft:#e9e2d5;--hl:#efe0b8;--ink:#2a2826;--sub:#625c54;--mute:#8b8479;--line:#bdb4a5;--dim:#ddd5c7;
 --up:#a8302b;--dn:#28608a;--up2:#cf938b;--dn2:#8fb0c6;--coin:#7d5410;--m5:#3f7352;--m20:#a0527f;--m4:#6b57a0;--ok:#3f7352;--hy:var(--coin);--lg:var(--dn);
 --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--serif:"Noto Serif KR","Nanum Myeongjo",AppleMyungjo,serif}
+/* 다크 테마: index.html의 전환 버튼이 html에 data-theme="dark"를 붙인다 */
+:root[data-theme=dark]{color-scheme:dark;
+--bg:#1c1a17;--card:#1c1a17;--soft:#2b2722;--hl:#4b3e1e;--ink:#ece5d8;--sub:#b5ac9e;--mute:#8f8779;--line:#5d554a;--dim:#39342d;
+--up:#ec8b83;--dn:#82b8dd;--up2:#8c4a45;--dn2:#3f6580;--coin:#dcae62;--m5:#85c79b;--m20:#dc93bf;--m4:#b1a0e6;--ok:#85c79b}
+:root[data-theme=dark] .pk{color:#2a2826}:root[data-theme=dark] .wv{text-decoration-color:#ff6b6b}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:20px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
