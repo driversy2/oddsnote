@@ -68,6 +68,7 @@ a.pbtn{display:inline-flex;align-items:center}
 .bar .cur{flex:1;font-size:15px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #frame{flex:1;width:100%;border:0;background:var(--bg)}
 .empty{flex:1;display:grid;place-items:center;color:var(--sub);text-align:center;padding:20px}
+#foot{flex:none;margin:0;padding:8px 14px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--sub);font-size:13px;line-height:1.5}
 #scrim{display:none}
 
 @media (max-width:820px){
@@ -108,6 +109,7 @@ a.pbtn{display:inline-flex;align-items:center}
   </div>
   <iframe id="frame" title="분석 페이지" hidden></iframe>
   <div class="empty" id="empty">불러오는 중…</div>
+  <footer id="foot">투자 참고용이며 매수·매도 추천이 아닙니다. 과거 통계는 미래 수익을 보장하지 않으며, 투자 판단과 손익의 책임은 투자자 본인에게 있습니다.</footer>
 </main>
 <script>
 (function(){
@@ -260,6 +262,8 @@ a.pbtn{display:inline-flex;align-items:center}
     $('newer').disabled=i<=0;$('older').disabled=i>=pages.length-1;
     drawAll();
   }
+  // 면책 문구: 여기서는 아래 푸터가 늘 보이므로 글 안의 같은 문구(editorial.css body::after)는 숨김. 새 탭으로 연 글에는 그대로 보임
+  frame.addEventListener('load',function(){try{var d=frame.contentDocument,s=d.createElement('style');s.textContent='body::after{display:none!important}';d.head.appendChild(s)}catch(e){}});
   function go(d){var p=curPage(),i=pages.indexOf(p)+d;if(pages[i])location.hash='#'+pages[i].id}
   $('older').onclick=function(){go(1)};
   $('newer').onclick=function(){go(-1)};
