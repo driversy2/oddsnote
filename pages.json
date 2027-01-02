@@ -90,6 +90,13 @@
       "title": "광기 전에 보인 끼",
       "date": "2027-01-02",
       "file": "pages/surge-kki.html"
+    },
+    {
+      "id": "iran-strike-kospi",
+      "group": "시장 분석",
+      "title": "이란 공습 뒤 코스피·코스닥",
+      "date": "2027-01-02",
+      "file": "pages/iran-strike-kospi.html"
     }
   ]
 }
